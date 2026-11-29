@@ -822,7 +822,7 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             speed: 500,
             grabCursor: true,
             slideToClickedSlide: false,
-            autoplay: { delay: 4000, disableOnInteraction: false },
+            autoplay: false, // BEST uses the shared progress clock below.
             breakpoints: {
                 768: { slidesPerView: 'auto', spaceBetween: 24 },
                 1025: { slidesPerView: 5, spaceBetween: 24 },
@@ -856,69 +856,61 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
                 dot.setAttribute('aria-current', i === index ? 'true' : 'false');
             });
         }
-        // Pause automatic slide movement while touch actions are open.
+        // BEST: one clock controls both slide movement and pagination progress.
+        // Pausing never resets elapsed time; only changing slides does.
+        const bestAutoplayDelay = 4000;
+        let bestElapsed = 0;
+        let bestLastTick = performance.now();
         let bestMouseHover = false;
-        let bestPausedRatio = 0;
-        function syncBestAutoplay() {
-            const selected = bestWrapper.querySelector('.is-touch-selected');
-            const shouldStop = bestMouseHover || (selected && document.body.classList.contains('product-touch-mode'));
-            if (shouldStop && bestSwiper.autoplay.running) {
-                bestPausedRatio = 0;
-                const activeDot = bestPagination.querySelector('.swiper-pagination-bullet-active');
-                if (activeDot) activeDot.style.background = bestProgressBackground(0);
-                bestSwiper.autoplay.stop();
-            } else if (!shouldStop && !bestSwiper.autoplay.running) {
-                bestProgressStart = performance.now();
-                bestPausedRatio = 0;
-                bestSwiper.autoplay.start();
-            }
+        let bestDragging = false;
+        const bestProgressBackground = percent =>
+            'linear-gradient(to right, #009b3a 0%, #009b3a ' + percent +
+            '%, #dce8dc ' + percent + '%, #dce8dc 100%)';
+        function paintBestProgress() {
+            const activeDot = bestPagination.querySelector('.swiper-pagination-bullet-active');
+            if (activeDot) activeDot.style.background = bestProgressBackground((bestElapsed / bestAutoplayDelay * 100).toFixed(2));
+        }
+        function resetBestClock() {
+            bestElapsed = 0;
+            bestLastTick = performance.now();
+            updateBestPagination();
+            paintBestProgress();
         }
         bestWrapper.addEventListener('pointerover', event => {
-            if (event.pointerType !== 'mouse' || !event.target.closest('.best-card')) return;
-            bestMouseHover = true;
-            syncBestAutoplay();
+            if (event.pointerType === 'mouse' && event.target.closest('.best-card')) bestMouseHover = true;
         });
         bestWrapper.addEventListener('pointerout', event => {
             if (event.pointerType !== 'mouse' || !event.target.closest('.best-card')) return;
             if (event.relatedTarget instanceof Element && bestWrapper.contains(event.relatedTarget) && event.relatedTarget.closest('.best-card')) return;
             bestMouseHover = false;
-            syncBestAutoplay();
         });
-        const bestTouchObserver = new MutationObserver(syncBestAutoplay);
-        bestTouchObserver.observe(bestWrapper, {subtree:true,attributes:true,attributeFilter:['class']});
+        bestSwiper.el.addEventListener('pointerleave', event => {
+            if (event.pointerType === 'mouse') bestMouseHover = false;
+        });
+        bestSwiper.on('touchStart', () => { bestDragging = true; });
+        bestSwiper.on('touchEnd', () => { bestDragging = false; });
         bestSwiper.on('sliderFirstMove', () => {
             bestWrapper.querySelectorAll('.is-touch-selected').forEach(card => card.classList.remove('is-touch-selected'));
         });
-        bestSwiper.on('slideChange', updateBestPagination);
-        updateBestPagination();
-
-        // 전환 직전 Swiper의 timeLeft가 0에 가까워져 새 점이 순간적으로
-        // 모두 초록색으로 칠해지는 현상을 방지합니다.
-        const bestAutoplayDelay = 4000;
-        const bestProgressBackground = percent =>
-            'linear-gradient(to right, #009b3a 0%, #009b3a ' + percent +
-            '%, #dce8dc ' + percent + '%, #dce8dc 100%)';
-        let bestProgressStart = performance.now();
-        bestSwiper.on('slideChange', () => {
-            bestProgressStart = performance.now();
-            // 다른 점으로 활성 상태가 바뀐 바로 그 프레임에 0%로 초기화합니다.
-            const activeDot = bestPagination.querySelector('.swiper-pagination-bullet-active');
-            if (activeDot) activeDot.style.background = bestProgressBackground(0);
-        });
-        function paintBestProgress(now) {
-            const activeDot = bestPagination.querySelector('.swiper-pagination-bullet-active');
-            if (activeDot) {
-                // 이전 슬라이드의 timeLeft를 사용하지 않고 현재 슬라이드의
-                // 실제 경과 시간만 사용해 0%에서 자연스럽게 채웁니다.
-                const ratio = bestSwiper.autoplay.running ? Math.max(0, Math.min(1, (now - bestProgressStart) / bestAutoplayDelay)) : bestPausedRatio;
-                activeDot.style.background = bestProgressBackground((ratio * 100).toFixed(2));
+        bestSwiper.on('slideChange', resetBestClock);
+        document.addEventListener('visibilitychange', () => { bestLastTick = performance.now(); });
+        window.addEventListener('pageshow', () => { bestLastTick = performance.now(); bestDragging = false; bestMouseHover = false; });
+        resetBestClock();
+        function tickBest(now) {
+            const delta = Math.max(0, now - bestLastTick);
+            bestLastTick = now;
+            const touchSelected = document.body.classList.contains('product-touch-mode') && bestWrapper.querySelector('.is-touch-selected');
+            if (!document.hidden && !bestMouseHover && !bestDragging && !touchSelected && !bestSwiper.animating) {
+                bestElapsed = Math.min(bestAutoplayDelay, bestElapsed + delta);
+                paintBestProgress();
+                if (bestElapsed >= bestAutoplayDelay) {
+                    bestElapsed = 0;
+                    bestSwiper.slideNext();
+                }
             }
-            requestAnimationFrame(paintBestProgress);
+            requestAnimationFrame(tickBest);
         }
-        requestAnimationFrame(paintBestProgress);
-
-        // 활성 버튼이 바뀌면 CSS의 4초 채움 애니메이션이 새로 시작됩니다.
-        // 기존 requestAnimationFrame의 인라인 transform이 CSS 애니메이션을 덮지 않도록 제거했습니다.
+        requestAnimationFrame(tickBest);
 
         // NEW: 카드 3개를 화면 폭에 맞춰 보여주며 순환합니다.
         const benefitsSwiper = new Swiper('.benefits-swiper', {
