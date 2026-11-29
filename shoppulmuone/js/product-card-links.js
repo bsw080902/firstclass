@@ -1,6 +1,29 @@
 /* 상품 카드의 이미지나 이름을 클릭하면 해당 상품 상세 페이지로 이동합니다. */
 document.addEventListener('DOMContentLoaded', () => {
  const selector = '.best-product, .best-card, .recommend-card, .recommend-product, .new-card, .new-list-card, .brand-product, .daily-main-best-card, .new-product-card';
+ const actions = '.recommend-actions,.best-actions,.best-product-actions,.new-product-actions';
+ let selectedCard = null;
+ let pointerType = '';
+ const touchDevice = matchMedia('(hover:none), (pointer:coarse)');
+ const clearSelection = () => {
+  selectedCard?.classList.remove('is-touch-selected');
+  selectedCard = null;
+ };
+ // Use actual pointer type on hybrid devices, keeping mouse behavior intact.
+ document.addEventListener('pointerdown', event => {
+  pointerType = event.pointerType;
+  if(pointerType === 'touch' || pointerType === 'pen') document.body.classList.add('product-touch-mode');
+  else if(pointerType === 'mouse' && !touchDevice.matches) {
+   document.body.classList.remove('product-touch-mode');
+   clearSelection();
+  }
+ }, true);
+ if(touchDevice.matches) document.body.classList.add('product-touch-mode');
+ touchDevice.addEventListener('change', () => {
+  clearSelection();
+  document.body.classList.toggle('product-touch-mode', touchDevice.matches);
+ });
+ window.addEventListener('pageshow', clearSelection);
  const getText = (card, names) => {
   for (const name of names) {
    const el = card.querySelector(name);
@@ -10,7 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
  };
  document.addEventListener('click', event => {
   const card = event.target.closest(selector);
-  if (!card || event.target.closest('button, a, input, select, textarea, .best-product-actions, .new-product-actions')) return;
+  if (!card) {clearSelection();return;}
+  if(event.target.closest('button, a, input, select, textarea, '+actions)) return;
+  const isTouch = event.detail !== 0 && (event.pointerType === 'touch' || event.pointerType === 'pen' || pointerType === 'touch' || pointerType === 'pen' || (touchDevice.matches && pointerType !== 'mouse'));
+  if(isTouch && card.querySelector(actions) && selectedCard !== card){
+   event.preventDefault();
+   clearSelection();
+   selectedCard=card;
+   card.classList.add('is-touch-selected');
+   return;
+  }
+  clearSelection();
   const name = getText(card,['.best-product-info h3','.best-info h3','.recommend-name','.new-product-info h4','.new-product-info h3','.new-list-info h3','h3','h4']);
   if (!name) return;
   const brand = getText(card,['.best-product-brand','.best-brand','.recommend-brand','.new-product-brand','.new-list-brand']);
