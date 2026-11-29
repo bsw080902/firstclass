@@ -2869,3 +2869,9 @@ a.text-cta:is(.recommend-more,.best-more,.new-more,.benefits-more,.brand-more):i
  .site-header .header-actions > a > img,
  .site-header .header-actions > .header-action-menu > a > img{filter:none!important}
 }
+
+/* iPad / tablet: keep utility icons in the same original gray even with a menu open. */
+@media (min-width:768px) and (max-width:1366px){
+ .site-header .header-actions > a > img,
+ .site-header .header-actions > .header-action-menu > a > img{filter:none!important}
+}
