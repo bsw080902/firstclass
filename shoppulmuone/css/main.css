@@ -2863,3 +2863,9 @@ a.text-cta:is(.recommend-more,.best-more,.new-more,.benefits-more,.brand-more):i
  .home-page .brand-tabs{gap:9px;padding:4px 16px 4px 0;box-sizing:border-box;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
  .home-page .brand-tabs .brand-tab{flex:0 0 auto;padding:8px 14px;font-size:12px;line-height:1.4;white-space:nowrap}
 }
+
+/* Touch devices: retain original header SVG colors instead of sticky hover filters. */
+@media (hover:none), (pointer:coarse){
+ .site-header .header-actions > a > img,
+ .site-header .header-actions > .header-action-menu > a > img{filter:none!important}
+}
