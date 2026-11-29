@@ -2864,14 +2864,21 @@ a.text-cta:is(.recommend-more,.best-more,.new-more,.benefits-more,.brand-more):i
  .home-page .brand-tabs .brand-tab{flex:0 0 auto;padding:8px 14px;font-size:12px;line-height:1.4;white-space:nowrap}
 }
 
-/* Touch devices: retain original header SVG colors instead of sticky hover filters. */
-@media (hover:none), (pointer:coarse){
- .site-header .header-actions > a > img,
- .site-header .header-actions > .header-action-menu > a > img{filter:none!important}
-}
-
-/* iPad / tablet: keep utility icons in the same original gray even with a menu open. */
-@media (min-width:768px) and (max-width:1366px){
- .site-header .header-actions > a > img,
- .site-header .header-actions > .header-action-menu > a > img{filter:none!important}
+/* Header utility icons: exact brand green for hover and current page.
+   Use SVG masks rather than approximate color filters on Safari. */
+.site-header .header-actions > a,
+.site-header .header-actions > .header-action-menu > a{position:relative}
+.site-header .header-actions a[aria-label="장바구니"]{--utility-icon:url("../img/BigCart_icon.svg")}
+.site-header .header-actions a[aria-label="마이페이지"]{--utility-icon:url("../img/Mypage_icon.svg")}
+.site-header .header-actions a[aria-label="로그인"]{--utility-icon:url("../img/Login_icon.svg")}
+.site-header .header-actions a[aria-label="고객센터"]{--utility-icon:url("../img/Support_icon.svg")}
+.site-header .header-actions :is(a[aria-label="장바구니"],a[aria-label="마이페이지"],a[aria-label="로그인"],a[aria-label="고객센터"]){display:grid;place-items:center}
+.site-header .header-actions a:is(:hover,:focus-visible,.is-current,[aria-current="page"]) > img,
+.site-header .header-actions .header-action-menu:is(:hover,:focus-within) > a > img{filter:none!important;opacity:0}
+.site-header .header-actions a:is(:hover,:focus-visible,.is-current,[aria-current="page"])[aria-label]::after,
+.site-header .header-actions .header-action-menu:is(:hover,:focus-within) > a[aria-label]::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:var(--brand-green,#009333);
+ -webkit-mask:var(--utility-icon) center / contain no-repeat;
+ mask:var(--utility-icon) center / contain no-repeat;
 }
