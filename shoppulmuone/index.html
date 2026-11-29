@@ -822,6 +822,7 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             speed: 500,
             grabCursor: true,
             slideToClickedSlide: false,
+            a11y: { scrollOnFocus: false },
             autoplay: false, // BEST uses the shared progress clock below.
             breakpoints: {
                 768: { slidesPerView: 'auto', spaceBetween: 24 },
@@ -863,6 +864,19 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
         let bestLastTick = performance.now();
         let bestMouseHover = false;
         let bestDragging = false;
+        let bestTapPending = false;
+        let bestTapRelease = 0;
+        const releaseBestTap = () => {
+            clearTimeout(bestTapRelease);
+            bestTapRelease = setTimeout(() => { bestTapPending = false; }, 350);
+        };
+        bestSwiper.el.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'mouse' || !event.target.closest('.best-card')) return;
+            clearTimeout(bestTapRelease);
+            bestTapPending = true;
+        }, true);
+        document.addEventListener('pointerup', () => { if (bestTapPending) releaseBestTap(); }, true);
+        document.addEventListener('pointercancel', () => { if (bestTapPending) releaseBestTap(); }, true);
         const bestProgressBackground = percent =>
             'linear-gradient(to right, #009b3a 0%, #009b3a ' + percent +
             '%, #dce8dc ' + percent + '%, #dce8dc 100%)';
@@ -894,13 +908,13 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
         });
         bestSwiper.on('slideChange', resetBestClock);
         document.addEventListener('visibilitychange', () => { bestLastTick = performance.now(); });
-        window.addEventListener('pageshow', () => { bestLastTick = performance.now(); bestDragging = false; bestMouseHover = false; });
+        window.addEventListener('pageshow', () => { bestLastTick = performance.now(); bestDragging = false; bestMouseHover = false; bestTapPending = false; });
         resetBestClock();
         function tickBest(now) {
             const delta = Math.max(0, now - bestLastTick);
             bestLastTick = now;
             const touchSelected = document.body.classList.contains('product-touch-mode') && bestWrapper.querySelector('.is-touch-selected');
-            if (!document.hidden && !bestMouseHover && !bestDragging && !touchSelected && !bestSwiper.animating) {
+            if (!document.hidden && !bestMouseHover && !bestDragging && !bestTapPending && !touchSelected && !bestSwiper.animating) {
                 bestElapsed = Math.min(bestAutoplayDelay, bestElapsed + delta);
                 paintBestProgress();
                 if (bestElapsed >= bestAutoplayDelay) {
