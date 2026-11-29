@@ -185,8 +185,11 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
 @media(max-width:767px){
  .home-page .brand-section a.brand-ad{border-radius:20px;overflow:hidden;clip-path:inset(0 round 20px);flex-shrink:0}
  .home-page .brand-section a.brand-ad > img{border-radius:20px}
- .home-page .brand-section .brand-content{row-gap:8px}
- .home-page .brand-section .brand-products{flex:0 0 auto;margin-top:0}
+ .home-page .brand-section .brand-content{height:auto;min-height:0;justify-content:flex-start;row-gap:8px}
+ .home-page .brand-section .brand-content > .brand-ad{flex:0 0 auto;height:auto;min-height:0;aspect-ratio:1;margin:0}
+ .home-page .brand-section .brand-content > .brand-ad > img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+ .home-page .brand-section .brand-products{flex:0 0 auto;margin:0;padding:0}
+ .home-page .brand-section .brand-product-list{margin:0;padding:0}
 }
 </style>
 </head>
