@@ -94,3 +94,7 @@ body :is(.recommend-delivery,.best-delivery,.new-product-delivery,.best-product-
  body :is(.recommend-name,.best-info h3,.new-product-info h4,.new-product-info h3,.best-product-info h3,.new-list-info h3,.daily-main-best-info h3){font-size:14px!important}
  body :is(.recommend-delivery,.best-delivery,.new-product-delivery,.best-product-delivery,.new-list-delivery){font-size:10px!important}
 }
+
+/* Touch cards: reveal actions on first tap, preserve their layout and mouse hover. */
+body.product-touch-mode :is(.recommend-actions,.best-actions,.best-product-actions,.new-product-actions){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(7px)!important}
+body.product-touch-mode .is-touch-selected :is(.recommend-actions,.best-actions,.best-product-actions,.new-product-actions){opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
