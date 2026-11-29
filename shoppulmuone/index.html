@@ -863,7 +863,9 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             const selected = bestWrapper.querySelector('.is-touch-selected');
             const shouldStop = bestMouseHover || (selected && document.body.classList.contains('product-touch-mode'));
             if (shouldStop && bestSwiper.autoplay.running) {
-                bestPausedRatio = Math.max(0, Math.min(1, (performance.now() - bestProgressStart) / bestAutoplayDelay));
+                bestPausedRatio = 0;
+                const activeDot = bestPagination.querySelector('.swiper-pagination-bullet-active');
+                if (activeDot) activeDot.style.background = bestProgressBackground(0);
                 bestSwiper.autoplay.stop();
             } else if (!shouldStop && !bestSwiper.autoplay.running) {
                 bestProgressStart = performance.now();
