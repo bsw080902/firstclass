@@ -857,16 +857,32 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             });
         }
         // Pause automatic slide movement while touch actions are open.
-        const bestTouchMedia = matchMedia('(hover:none), (pointer:coarse)');
-        const bestTouchObserver = new MutationObserver(() => {
+        let bestMouseHover = false;
+        let bestPausedRatio = 0;
+        function syncBestAutoplay() {
             const selected = bestWrapper.querySelector('.is-touch-selected');
-            if (selected && document.body.classList.contains('product-touch-mode')) {
-                if (bestSwiper.autoplay.running) bestSwiper.autoplay.stop();
-            } else if (!bestSwiper.autoplay.running) {
+            const shouldStop = bestMouseHover || (selected && document.body.classList.contains('product-touch-mode'));
+            if (shouldStop && bestSwiper.autoplay.running) {
+                bestPausedRatio = Math.max(0, Math.min(1, (performance.now() - bestProgressStart) / bestAutoplayDelay));
+                bestSwiper.autoplay.stop();
+            } else if (!shouldStop && !bestSwiper.autoplay.running) {
                 bestProgressStart = performance.now();
+                bestPausedRatio = 0;
                 bestSwiper.autoplay.start();
             }
+        }
+        bestWrapper.addEventListener('pointerover', event => {
+            if (event.pointerType !== 'mouse' || !event.target.closest('.best-card')) return;
+            bestMouseHover = true;
+            syncBestAutoplay();
         });
+        bestWrapper.addEventListener('pointerout', event => {
+            if (event.pointerType !== 'mouse' || !event.target.closest('.best-card')) return;
+            if (event.relatedTarget instanceof Element && bestWrapper.contains(event.relatedTarget) && event.relatedTarget.closest('.best-card')) return;
+            bestMouseHover = false;
+            syncBestAutoplay();
+        });
+        const bestTouchObserver = new MutationObserver(syncBestAutoplay);
         bestTouchObserver.observe(bestWrapper, {subtree:true,attributes:true,attributeFilter:['class']});
         bestSwiper.on('sliderFirstMove', () => {
             bestWrapper.querySelectorAll('.is-touch-selected').forEach(card => card.classList.remove('is-touch-selected'));
@@ -892,7 +908,7 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             if (activeDot) {
                 // 이전 슬라이드의 timeLeft를 사용하지 않고 현재 슬라이드의
                 // 실제 경과 시간만 사용해 0%에서 자연스럽게 채웁니다.
-                const ratio = bestSwiper.autoplay.running ? Math.max(0, Math.min(1, (now - bestProgressStart) / bestAutoplayDelay)) : 0;
+                const ratio = bestSwiper.autoplay.running ? Math.max(0, Math.min(1, (now - bestProgressStart) / bestAutoplayDelay)) : bestPausedRatio;
                 activeDot.style.background = bestProgressBackground((ratio * 100).toFixed(2));
             }
             requestAnimationFrame(paintBestProgress);
