@@ -194,6 +194,17 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
  .home-page .brand-section .brand-product-list{margin:0;padding:0}
 }
 </style>
+<style id="mobile-new-card-bottom-spacing">
+@media(max-width:767px){
+ .new-section .new-swiper .new-card-bottom{min-height:0;height:auto;padding-bottom:12px}
+ .new-section .new-swiper .new-product-info{display:flex;flex-direction:column;padding-bottom:0}
+ .new-section .new-swiper .new-product-purchase{position:static;margin-top:auto;padding-top:12px}
+ .new-section .new-swiper .new-product-price{margin-bottom:0}
+ .new-section .new-swiper .new-product-actions{position:absolute;right:0;bottom:0}
+ .new-section .new-swiper .is-touch-selected .new-product-actions,
+ .new-section .new-swiper .is-touch-selected.new-card .new-product-actions{position:static;margin-top:8px}
+}
+</style>
 </head>
 <body class="home-page">
     <div id="wrap">
