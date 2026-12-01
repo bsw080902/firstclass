@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!card) {clearSelection();return;}
   if(event.target.closest('button, a, input, select, textarea, '+actions)) return;
   const isTouch = event.detail !== 0 && (event.pointerType === 'touch' || event.pointerType === 'pen' || pointerType === 'touch' || pointerType === 'pen' || (touchDevice.matches && pointerType !== 'mouse'));
-  if(isTouch && card.querySelector(actions) && selectedCard !== card){
+  if(isTouch && !card.matches('.new-section .new-card') && card.querySelector(actions) && selectedCard !== card){
    event.preventDefault();
    clearSelection();
    selectedCard=card;
