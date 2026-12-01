@@ -24,7 +24,7 @@
 </style>
 <link rel="stylesheet" href="css/catalog-stability.css?v=1">
 
-<link rel="stylesheet" href="css/product-card-wish.css?v=20261129-two-tap">
+<link rel="stylesheet" href="css/product-card-wish.css?v=20261202-new-actions">
 <style id="brand-action-restore">
 /* BRAND: restore the original reference card control layout and responsive sizing. */
 body.home-page .brand-product-image{container-type:inline-size}
@@ -200,10 +200,11 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
  .new-section .new-swiper .new-product-info{display:flex;flex-direction:column;padding-bottom:0}
  .new-section .new-swiper .new-product-purchase{position:static;margin-top:auto;padding-top:12px}
  .new-section .new-swiper .new-product-price{margin-bottom:0}
- .new-section .new-swiper .new-product-actions{position:absolute;right:0;bottom:0}
- .new-section .new-swiper .is-touch-selected .new-product-actions,
- .new-section .new-swiper .is-touch-selected.new-card .new-product-actions{position:static;margin-top:8px}
+ .new-section .new-swiper .new-product-actions{position:static;margin-top:8px}
 }
+</style>
+<style id="featured-new-actions-always-visible">
+body .new-section .new-swiper .new-card .new-product-actions{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
 </style>
 </head>
 <body class="home-page">
@@ -1132,7 +1133,7 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
             if (search.classList.contains('mobile-search-open')) search.querySelector('input').focus();
         });
     </script>
-<script src="js/product-card-links.js?v=20261129-two-tap" defer></script>
+<script src="js/product-card-links.js?v=20261202-new-actions" defer></script>
 
 
 <script>
