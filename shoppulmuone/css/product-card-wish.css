@@ -96,5 +96,5 @@ body :is(.recommend-delivery,.best-delivery,.new-product-delivery,.best-product-
 }
 
 /* Touch cards: reveal actions on first tap, preserve their layout and mouse hover. */
-body.product-touch-mode :is(.recommend-actions,.best-actions,.best-product-actions,.new-product-actions){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(7px)!important}
+body.product-touch-mode :is(.recommend-actions,.best-actions,.best-product-actions,.new-product-actions):not(.new-section .new-card .new-product-actions){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(7px)!important}
 body.product-touch-mode .is-touch-selected :is(.recommend-actions,.best-actions,.best-product-actions,.new-product-actions){opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
