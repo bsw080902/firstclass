@@ -1347,9 +1347,9 @@ body.category-filter-visible{overflow:hidden}
  #category-filter-panel.category-filter-drawer .category-filter-close{display:none}
  #category-filter-panel.category-filter-drawer .category-filter-handle{
   display:flex;align-items:flex-start;justify-content:center;
-  width:100%;height:25px;margin:0 auto 0;padding:0;
+  width:100%;height:36px;margin:0 auto -11px;padding:0;
   border:0;border-radius:0;background:transparent;
-  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;flex-shrink:0;
  }
  #category-filter-panel.category-filter-drawer .category-filter-handle::before{
   content:"";display:block;width:42px;height:5px;border-radius:99px;background:#d9e1da;
