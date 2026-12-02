@@ -2882,3 +2882,9 @@ a.text-cta:is(.recommend-more,.best-more,.new-more,.benefits-more,.brand-more):i
  -webkit-mask:var(--utility-icon) center / contain no-repeat;
  mask:var(--utility-icon) center / contain no-repeat;
 }
+
+/* Mobile footer navigation: keep all six links on one line. */
+@media(max-width:767px){
+ .site-footer .footer-nav-inner{flex-wrap:nowrap;justify-content:center;min-height:0;padding:12px 4px;gap:0}
+ .site-footer .footer-nav-inner a{flex:0 0 auto;white-space:nowrap;font-size:clamp(8px,2.35vw,12px);padding:0 clamp(2px,.8vw,6px)}
+}
