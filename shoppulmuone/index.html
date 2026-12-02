@@ -175,7 +175,7 @@ body.home-page.product-touch-mode .best-card .best-image > img{transform:none!im
 @media(max-width:767px){
  .home-page .recommend-list{scroll-snap-type:x mandatory;scroll-behavior:smooth}
  .home-page .recommend-list > .recommend-card{flex:0 0 calc((100% - clamp(12px,1.35vw,26px))/2);scroll-snap-align:start;scroll-snap-stop:always}
- .home-page .recommend-list::after{content:"";flex:0 0 calc((100% - clamp(12px,1.35vw,26px))/2);pointer-events:none}
+ .home-page .recommend-list::after{content:none;display:none}
  .home-page .recommend-progress:not([hidden]){display:block;position:relative;width:100%;height:4px;margin:20px auto 0;background:#DDE5DC;border-radius:999px;overflow:hidden}
  .home-page .recommend-progress span{display:block;height:100%;background:var(--brand-green,#009333);border-radius:inherit;will-change:transform}
 }
