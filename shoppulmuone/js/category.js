@@ -150,10 +150,11 @@ filterClose.addEventListener("click",()=>setFilterOpen(false));
 const filterMobile=matchMedia("(max-width:767px)");
 let filterDrag=null, suppressHandleClick=false;
 filterHandle.addEventListener("pointerdown",event=>{
- if(!filterMobile.matches||!filterPopover.classList.contains("is-open")||event.button!==0||!event.isPrimary)return;
+ if(!filterMobile.matches||!filterPopover.classList.contains("is-open")||event.button!==0||event.isPrimary===false)return;
+ event.preventDefault();
  suppressHandleClick=false;
  filterDrag={id:event.pointerId,y:event.clientY,time:performance.now(),dy:0};
- filterHandle.setPointerCapture(event.pointerId);
+ try{filterHandle.setPointerCapture(event.pointerId);}catch{}
  filterPopover.classList.add("is-dragging");
 });
 filterHandle.addEventListener("pointermove",event=>{
@@ -163,11 +164,11 @@ filterHandle.addEventListener("pointermove",event=>{
 });
 function finishFilterDrag(event,cancel=false){
  if(!filterDrag||event.pointerId!==filterDrag.id)return;
- const dy=filterDrag.dy, speed=dy/Math.max(1,performance.now()-filterDrag.time);
+ const dy=Math.max(filterDrag.dy, Math.max(0,event.clientY-filterDrag.y)), speed=dy/Math.max(1,performance.now()-filterDrag.time);
  filterDrag=null;
  suppressHandleClick=cancel||dy>8;
  filterPopover.classList.remove("is-dragging");
- if(!cancel&&(dy>=90||(dy>=32&&speed>.5)))setFilterOpen(false);
+ if(!cancel&&(dy>=80||(dy>=30&&speed>.55)))setFilterOpen(false);
  filterPopover.style.removeProperty("--filter-drag-y");
 }
 filterHandle.addEventListener("pointerup",event=>finishFilterDrag(event));
