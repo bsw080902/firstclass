@@ -59,7 +59,8 @@ h2{font-size:2.604167cqw}
 (() => {
  const profile=document.querySelector('.profile');
  if(!profile || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const items=profile.querySelectorAll('.about,.skills > h2,.skill,.certificate,.ai');
+ const works=document.querySelector('.works');
+ const items=document.querySelectorAll('.profile .about,.profile .skills > h2,.profile .skill,.profile .certificate,.profile .ai,.works > h2,.works .work-grid > .card');
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(!entry.isIntersecting)return;
@@ -72,6 +73,7 @@ h2{font-size:2.604167cqw}
   observer.observe(item);
  });
  profile.classList.add('profile-reveal-ready');
+ if(works)works.classList.add('profile-reveal-ready');
 })();
 </script>
 </body></html>
