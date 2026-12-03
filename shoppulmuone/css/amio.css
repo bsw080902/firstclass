@@ -11,3 +11,6 @@
 .amio-intro-copy h2 span{display:block;font-size:clamp(12px,2.75vw,53px);font-weight:800}
 .amio-intro-copy h2 strong{display:block;margin-top:.14em;font-size:clamp(17px,4.1vw,79px);font-weight:900}
 @media(max-width:767px){.amio-intro-banner .amio-intro-copy{left:4%;width:43%}.amio-intro-banner .amio-intro-logo{width:35%;margin-bottom:5px}.amio-intro-copy h2 span{font-size:clamp(9px,2.75vw,21px)}.amio-intro-copy h2 strong{font-size:clamp(13px,4.1vw,31px)}}
+
+/* Match BEST and origin category button states. */
+.amio-tabs button{background:#fff;color:var(--text-secondary);border-color:var(--border-default);transform:none;filter:none;transition:background-color .25s ease,border-color .25s ease,color .25s ease}.amio-tabs button:not(.is-active):hover,.amio-tabs button:not(.is-active):focus-visible{background:#fff;border-color:var(--brand-lime);color:var(--brand-lime);transform:none;filter:none}.amio-tabs button.is-active,.amio-tabs button.is-active:hover,.amio-tabs button.is-active:focus-visible{background:var(--brand-lime);border-color:var(--brand-lime);color:#fff;transform:none;filter:none}.amio-tabs button:focus-visible{outline:2px solid var(--brand-green);outline-offset:3px}@media(prefers-reduced-motion:reduce){.amio-tabs button{transition:none}}
