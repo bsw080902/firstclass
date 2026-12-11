@@ -58,20 +58,81 @@
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Reveal the existing signature on first page load */
-@keyframes signature-reveal {
-  from {clip-path: inset(0 100% 0 0);}
-  to {clip-path: inset(0 0 0 0);}
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero .signature {animation:signature-reveal 1.8s ease-in-out both;}
-}
+/* Keep the original font and let its decorative glyphs overflow their text box. */
+.hero .signature {width:max-content;overflow:visible;clip-path:none;}
+.hero .signature svg {position:absolute;overflow:visible;pointer-events:none;display:block;}
+.hero .signature .signature-baseline {display:inline-block;width:0;height:0;vertical-align:baseline;}
 </style></head><body><main>
-<header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true">SW</div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
+<header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span><span class="signature-baseline"></span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a href="#projects">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag" href="shoppulmuone/index.html">website</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag" href="numate/index.html">Detail page</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article></div></section>
 <div class="profile"><section class="profile-section about" id="about"><h2 class="label">ABOUT</h2><div class="about-content"><div class="discipline"><p>UI/UX Design</p><p>Web Design</p><p>Prototyping</p><p>Web Publishing</p></div><div class="bio"><h3>반승완</h3><p>제천상업고등학교 / 금융세무과</p><p>사용자의 작은불편함을 발견하고,<br>직관적인 디자인으로 해결합니다.</p><p>체계적인 사고, 책임감 있는 실행</p></div></div></section>
 <section class="profile-section skill-section"><h2 class="label">SKILL</h2><div class="skills"><article class="skill"><img src="img/Figmaicon.svg" alt=""><div><h3>Figma</h3><p>오토레이아웃 · 컴포넌트 · 프로토타입</p><div class="progress" aria-hidden="true"><span style="--level:80%"></span></div></div></article><article class="skill"><img src="img/vscodeicon.svg" alt=""><div><h3>VS Code</h3><p>반응형 웹 · 인터렉션 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:57.14%"></span></div></div></article><article class="skill"><img src="img/githubicon.svg" alt=""><div><h3>Github</h3><p>소스 코드 관리 및 웹사이트 배포</p><div class="progress" aria-hidden="true"><span style="--level:74.29%"></span></div></div></article><article class="skill"><img src="img/htmlicon.svg" alt=""><div><h3>HTML/CSS/Javascript</h3><p>코드 작성 · 수정 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:65.71%"></span></div></div></article></div></section>
 <section class="profile-section certificate"><h2 class="label">CERTIFICATE</h2><p>정보기술자격 (ITQ)</p></section></div>
 <section class="ai-section"><h2>AI as a creative tool.</h2><div class="ai-list"><div class="ai-row"><h3>Research</h3><p>레퍼런스 탐색 및 분석</p></div><div class="ai-row"><h3>Planning</h3><p>카테고리 구조 개선 및 정보의 우선순위 정리</p></div><div class="ai-row"><h3>Design</h3><p>와이어프레임 및 레이아웃 시안 생성 · 수정</p></div><div class="ai-row"><h3>Copywriting</h3><p>후킹 문구, 제품 설명 및 CTA 문구 작성</p></div><div class="ai-row"><h3>Visual Assets</h3><p>이미지 생성, 배경 제거, 확장 및 가공</p></div><div class="ai-row"><h3>Development</h3><p>HTML/CSS 변환 및 코드 오류 개선</p></div></div></section>
 <footer class="contact" id="contact"><div class="signature" aria-hidden="true">SW</div><div class="contact-content"><h2 class="tag">CONTACT</h2><a class="contact-mail" href="mailto:bsw080902@gmail.com">bsw080902@gmail.com</a></div></footer>
-</main></body></html>
+</main><script>
+(() => {
+  const host = document.querySelector('.hero .signature');
+  if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ink = host.querySelector('.signature-ink');
+  const marker = host.querySelector('.signature-baseline');
+  const ns = 'http://www.w3.org/2000/svg';
+  const make = (name, attrs) => {
+    const el = document.createElementNS(ns, name);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+    return el;
+  };
+  async function writeSignature() {
+    if (document.fonts) {
+      try { await document.fonts.load('100px "Mrs Saint Delafield"', 'SW'); } catch (_) {}
+    }
+    const rect = host.getBoundingClientRect();
+    const font = getComputedStyle(host);
+    const size = parseFloat(font.fontSize);
+    if (!size || !rect.width) return;
+    const baseline = marker.getBoundingClientRect().top - rect.top;
+    const svg = make('svg', {width:rect.width,height:rect.height,'aria-hidden':'true'});
+    svg.style.left = '0'; svg.style.top = '0';
+    const defs = make('defs', {});
+    const mask = make('mask', {id:'hero-writing-mask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:-size*2,y:-size*2,width:rect.width+size*4,height:rect.height+size*4});
+    const glyph = make('text',{x:0,y:baseline,fill:font.color,'font-family':font.fontFamily,'font-size':size,'font-weight':font.fontWeight});
+    glyph.textContent='SW';
+    svg.append(defs,glyph); defs.append(mask); host.append(svg);
+    const b=glyph.getBBox();
+    if (!b.width || !b.height) {svg.remove();return;}
+    // Approximate the pen's curved trajectory; the original font supplies the ink outline.
+    const group=make('g',{transform:'translate('+b.x+' '+b.y+') scale('+b.width/740+' '+b.height/285+')',fill:'none',stroke:'white','stroke-linecap':'round','stroke-linejoin':'round'});
+    const strokes=[
+      ['M 380 20 C 320 -3 240 4 260 50 C 279 83 388 75 384 117 C 378 160 270 199 155 190 C 80 186 4 175 15 153 C 36 125 88 164 120 202 C 145 238 174 270 204 245 C 248 209 304 111 350 44 C 386 -8 430 -1 442 47 C 463 108 410 198 352 263 C 336 282 323 285 337 255 C 364 196 434 121 489 83 C 526 56 520 92 493 154 C 470 210 436 269 448 261 C 470 248 520 175 581 115 C 639 59 697 13 740 4', 1.85]
+    ];
+    mask.append(group);
+    const paths=strokes.map(([d,duration])=>{
+      const p=make('path',{d,'stroke-width':65,pathLength:1000,'stroke-dasharray':1000,'stroke-dashoffset':1000});
+      group.append(p);return {p,duration};
+    });
+    glyph.setAttribute('mask','url(#hero-writing-mask)');
+    ink.style.visibility='hidden';
+    let finished=false;
+    const finish=()=>{if(finished)return;finished=true;ink.style.visibility='';svg.remove();};
+    // Restore the untouched text at the end, including any overhanging flourishes.
+    const timer=setTimeout(finish,2350);
+    const begin=performance.now();
+    const frame=now=>{
+      if(finished)return;
+      const t=Math.min(1,(now-begin)/1900);
+      paths.forEach(({p})=>p.setAttribute('stroke-dashoffset',String(1000*(1-t))));
+      if(t<1)requestAnimationFrame(frame);
+      else {
+        const cover=make('rect',{x:b.x-size,y:b.y-size,width:b.width+2*size,height:b.height+2*size,fill:'white',opacity:0});
+        mask.append(cover);
+        const fadeStart=performance.now();
+        const fade=ts=>{if(finished)return;const q=Math.min(1,(ts-fadeStart)/150);cover.setAttribute('opacity',q);if(q<1)requestAnimationFrame(fade);else {clearTimeout(timer);finish();}};
+        requestAnimationFrame(fade);
+      }
+    };
+    requestAnimationFrame(frame);
+    addEventListener('resize',()=>{clearTimeout(timer);finish();},{once:true});
+  }
+  writeSignature().catch(()=>{ink.style.visibility='';host.querySelector('svg')?.remove();});
+})();
+</script></body></html>
