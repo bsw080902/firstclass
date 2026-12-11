@@ -114,7 +114,7 @@
 .project{isolation:isolate;}
 .project-pulmuone{--project-bg:url("img/shoppulmuonebg.png");}
 .project-numate{--project-bg:url("img/numatebg.png");}
-.project::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff80,#ffffff80),var(--project-bg);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity .32s ease;}
+.project::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#00000073,#00000073),var(--project-bg);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity .32s ease;}
 .project .project-title,.project .tools{position:relative;z-index:1;}
 @media(hover:hover) and (pointer:fine){
  .project:hover::before{opacity:1;}
@@ -122,6 +122,17 @@
 }
 .project:focus-within::before{opacity:1;}
 @media(prefers-reduced-motion:reduce){.project::before{transition:none;}}
+
+/* White foreground on project preview, including all outline icons and Original badge. */
+.project .project-name,.project .original-link{transition:color .32s ease,border-color .32s ease;}
+.project .tools img,.project .original-link img{transition:filter .32s ease;}
+@media(hover:hover) and (pointer:fine){
+ .project:hover .project-name,.project:hover .original-link{color:#fff;border-color:#fff;opacity:1;}
+ .project:hover .tools img,.project:hover .original-link img{filter:grayscale(1) invert(1);}
+}
+.project:focus-within .project-name,.project:focus-within .original-link{color:#fff;border-color:#fff;opacity:1;}
+.project:focus-within .tools img,.project:focus-within .original-link img{filter:grayscale(1) invert(1);}
+@media(prefers-reduced-motion:reduce){.project .project-name,.project .original-link,.project .tools img,.project .original-link img{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
