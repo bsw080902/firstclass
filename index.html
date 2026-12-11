@@ -100,9 +100,16 @@
 /* Land with the MY WORKS heading and project list visible, rather than skipping the heading. */
 #works-title{scroll-margin-top:2.5cqw;}
 @media(max-width:700px){#works-title{scroll-margin-top:20px;}}
+
+/* work-cue-hover: independent hover transform, preserving the floating loop. */
+.work-header .work-cue{cursor:pointer;z-index:2;transition:scale 220ms ease,translate 220ms ease,opacity 220ms ease;transform-origin:center;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .work-header .work-cue:hover{scale:1.06;translate:0 -4px;opacity:1;}
+}
+.work-header .work-cue:active{opacity:.85;}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
-<section aria-labelledby="works-title"><div class="work-header"><a href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
+<section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
 <div class="profile"><section class="profile-section about" id="about"><h2 class="label">ABOUT</h2><div class="about-content"><div class="discipline"><p>UI/UX Design</p><p>Web Design</p><p>Prototyping</p><p>Web Publishing</p></div><div class="bio"><h3>반승완</h3><p>제천상업고등학교 / 금융세무과</p><p>사용자의 작은불편함을 발견하고,<br>직관적인 디자인으로 해결합니다.</p><p>체계적인 사고, 책임감 있는 실행</p></div></div></section>
 <section class="profile-section skill-section"><h2 class="label">SKILL</h2><div class="skills"><article class="skill"><img src="img/figmaiconline.svg" alt=""><div><h3>Figma</h3><p>오토레이아웃 · 컴포넌트 · 프로토타입</p><div class="progress" aria-hidden="true"><span style="--level:80%"></span></div></div></article><article class="skill"><img src="img/vscodeiconline.svg" alt=""><div><h3>VS Code</h3><p>반응형 웹 · 인터렉션 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:57.14%"></span></div></div></article><article class="skill"><img src="img/githubiconline.svg" alt=""><div><h3>Github</h3><p>소스 코드 관리 및 웹사이트 배포</p><div class="progress" aria-hidden="true"><span style="--level:74.29%"></span></div></div></article><article class="skill"><img src="img/HTMLiconline.svg" alt=""><div><h3>HTML/CSS/Javascript</h3><p>코드 작성 · 수정 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:65.71%"></span></div></div></article></div></section>
 <section class="profile-section certificate"><h2 class="label">CERTIFICATE</h2><p>정보기술자격 (ITQ)</p></section></div>
@@ -153,5 +160,19 @@
   hero.addEventListener('pointercancel', reset);
   window.addEventListener('blur', reset);
   enabled.addEventListener('change', reset);
+})();
+</script><script>
+(() => {
+ const cue=document.querySelector('.work-cue');
+ const heading=document.getElementById('works-title');
+ if(!cue||!heading)return;
+ cue.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   const top=heading.getBoundingClientRect().top+window.scrollY;
+   const offset=parseFloat(getComputedStyle(heading).scrollMarginTop)||0;
+   window.scrollTo({top:Math.max(0,top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   if(location.hash!=='#works-title')history.replaceState(null,'','#works-title');
+ });
 })();
 </script></body></html>
