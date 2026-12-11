@@ -101,15 +101,15 @@
 #works-title{scroll-margin-top:2.5cqw;}
 @media(max-width:700px){#works-title{scroll-margin-top:20px;}}
 
-/* Lift the whole blue frame on hover, not the cue text. */
-.work-header{z-index:2;transition:translate 260ms cubic-bezier(.2,.75,.25,1);}
+/* Expand the blue frame upward without moving its content or bottom edge. */
+.work-header{z-index:2;}
+.work-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform 260ms cubic-bezier(.2,.75,.25,1);pointer-events:none;}
 .work-header .work-cue{cursor:pointer;z-index:2;}
 .work-header .work-cue:hover{opacity:1;}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .work-header:hover{translate:0 -8px;}
- .work-header:hover .work-cue{animation-play-state:paused;}
+ .work-header:hover::before{transform:scaleY(1);}
 }
-@media(prefers-reduced-motion:reduce){.work-header{transition:none;}}
+@media(prefers-reduced-motion:reduce){.work-header::before{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -172,9 +172,7 @@
  cue.addEventListener('click',event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
-   const header=heading.closest('.work-header');
-   const lift=header?parseFloat(getComputedStyle(header).translate.split(' ')[1])||0:0;
-   const top=heading.getBoundingClientRect().top+window.scrollY-lift;
+   const top=heading.getBoundingClientRect().top+window.scrollY;
    const offset=parseFloat(getComputedStyle(heading).scrollMarginTop)||0;
    window.scrollTo({top:Math.max(0,top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
    if(location.hash!=='#works-title')history.replaceState(null,'','#works-title');
