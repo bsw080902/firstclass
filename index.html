@@ -85,6 +85,11 @@
 }
 .project-title .original-link {display:inline-flex;align-items:center;justify-content:center;gap:.45em;}
 .project-title .original-link img {display:block;width:.9em;height:.9em;flex:none;}
+
+/* Hero only: gentle inverse cursor parallax, independent of the writing animation. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero .signature{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a href="#projects">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -108,5 +113,35 @@
   if(document.fonts) document.fonts.load('100px "Mrs Saint Delafield"','SW').then(start,start);
   else start();
   setTimeout(start,1800);
+})();
+</script><script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const signature = hero?.querySelector('.signature');
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  if (!signature) return;
+  let frame = 0;
+  let x = 0, y = 0;
+  const apply = () => {
+    frame = 0;
+    signature.style.setProperty('--hero-parallax-x', x.toFixed(2) + 'px');
+    signature.style.setProperty('--hero-parallax-y', y.toFixed(2) + 'px');
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
+  const reset = () => { x = 0; y = 0; schedule(); };
+  hero.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    const rect = hero.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    x = -nx * Math.min(32, rect.width * .022);
+    y = -ny * Math.min(22, rect.height * .035);
+    schedule();
+  }, {passive:true});
+  hero.addEventListener('pointerleave', reset);
+  hero.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  enabled.addEventListener('change', reset);
 })();
 </script></body></html>
