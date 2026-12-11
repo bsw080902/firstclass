@@ -58,21 +58,53 @@
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Soft writing reveal: include the font's overhanging flourishes. */
+/* Pad the mask surface so italic glyph overhang is never clipped. */
 .hero .signature {width:max-content;overflow:visible;}
-@keyframes signature-write {
-  from {clip-path:inset(-1em calc(100% + 1em) -1em -1em);}
-  to {clip-path:inset(-1em -1em -1em -1em);}
+.hero .signature .signature-ink {
+  display:block;
+  padding:.65em 1em;
+  margin:-.65em -1em;
+  overflow:visible;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero .signature {animation:signature-write 2.4s linear;}
+@keyframes signature-soft-write {
+  from {-webkit-mask-position:100% 0;mask-position:100% 0;}
+  to {-webkit-mask-position:0% 0;mask-position:0% 0;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero .signature.waiting .signature-ink {visibility:hidden;}
+  .hero .signature.writing .signature-ink {
+    -webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
+    mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
+    -webkit-mask-size:250% 100%;mask-size:250% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    animation:signature-soft-write 2.8s linear;
+  }
+}
+@media (max-width:1024px) and (orientation:portrait) {
+  .hero .signature {font-size:35cqw;left:18cqw;}
 }
 </style></head><body><main>
-<header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true">SW</div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
+<header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a href="#projects">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag" href="shoppulmuone/index.html">website</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag" href="numate/index.html">Detail page</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article></div></section>
 <div class="profile"><section class="profile-section about" id="about"><h2 class="label">ABOUT</h2><div class="about-content"><div class="discipline"><p>UI/UX Design</p><p>Web Design</p><p>Prototyping</p><p>Web Publishing</p></div><div class="bio"><h3>반승완</h3><p>제천상업고등학교 / 금융세무과</p><p>사용자의 작은불편함을 발견하고,<br>직관적인 디자인으로 해결합니다.</p><p>체계적인 사고, 책임감 있는 실행</p></div></div></section>
 <section class="profile-section skill-section"><h2 class="label">SKILL</h2><div class="skills"><article class="skill"><img src="img/Figmaicon.svg" alt=""><div><h3>Figma</h3><p>오토레이아웃 · 컴포넌트 · 프로토타입</p><div class="progress" aria-hidden="true"><span style="--level:80%"></span></div></div></article><article class="skill"><img src="img/vscodeicon.svg" alt=""><div><h3>VS Code</h3><p>반응형 웹 · 인터렉션 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:57.14%"></span></div></div></article><article class="skill"><img src="img/githubicon.svg" alt=""><div><h3>Github</h3><p>소스 코드 관리 및 웹사이트 배포</p><div class="progress" aria-hidden="true"><span style="--level:74.29%"></span></div></div></article><article class="skill"><img src="img/htmlicon.svg" alt=""><div><h3>HTML/CSS/Javascript</h3><p>코드 작성 · 수정 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:65.71%"></span></div></div></article></div></section>
 <section class="profile-section certificate"><h2 class="label">CERTIFICATE</h2><p>정보기술자격 (ITQ)</p></section></div>
 <section class="ai-section"><h2>AI as a creative tool.</h2><div class="ai-list"><div class="ai-row"><h3>Research</h3><p>레퍼런스 탐색 및 분석</p></div><div class="ai-row"><h3>Planning</h3><p>카테고리 구조 개선 및 정보의 우선순위 정리</p></div><div class="ai-row"><h3>Design</h3><p>와이어프레임 및 레이아웃 시안 생성 · 수정</p></div><div class="ai-row"><h3>Copywriting</h3><p>후킹 문구, 제품 설명 및 CTA 문구 작성</p></div><div class="ai-row"><h3>Visual Assets</h3><p>이미지 생성, 배경 제거, 확장 및 가공</p></div><div class="ai-row"><h3>Development</h3><p>HTML/CSS 변환 및 코드 오류 개선</p></div></div></section>
 <footer class="contact" id="contact"><div class="signature" aria-hidden="true">SW</div><div class="contact-content"><h2 class="tag">CONTACT</h2><a class="contact-mail" href="mailto:bsw080902@gmail.com">bsw080902@gmail.com</a></div></footer>
-</main></body></html>
+</main><script>
+(() => {
+  const el=document.querySelector('.hero .signature');
+  if(!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.classList.add('waiting');
+  const start=()=>{
+    if(!el.classList.contains('waiting'))return;
+    el.classList.remove('waiting');
+    el.classList.add('writing');
+    setTimeout(()=>el.classList.remove('writing'),3000);
+  };
+  el.addEventListener('animationend',()=>el.classList.remove('writing'),{once:true});
+  if(document.fonts) document.fonts.load('100px "Mrs Saint Delafield"','SW').then(start,start);
+  else start();
+  setTimeout(start,1800);
+})();
+</script></body></html>
