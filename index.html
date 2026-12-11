@@ -133,6 +133,17 @@
 .project:focus-within .project-name,.project:focus-within .original-link{color:#fff;border-color:#fff;opacity:1;}
 .project:focus-within .tools img,.project:focus-within .original-link img{filter:grayscale(1) invert(1);}
 @media(prefers-reduced-motion:reduce){.project .project-name,.project .original-link,.project .tools img,.project .original-link img{transition:none;}}
+
+/* project-full-bleed: keep the existing text alignment while filling the entire row. */
+.project-list{--project-left:4.3229cqw;--project-right:7.1354cqw;overflow:hidden;}
+.project{overflow:visible;clip-path:inset(0 calc(-1 * var(--project-right)) 0 calc(-1 * var(--project-left)));}
+.project::before{left:calc(-1 * var(--project-left));right:calc(-1 * var(--project-right));transform:scale(1);transform-origin:center;transition:opacity .38s ease,transform .75s cubic-bezier(.2,.65,.3,1);}
+@media(hover:hover) and (pointer:fine){
+ .project:hover::before{opacity:1;transform:scale(1.08);}
+}
+.project:focus-within::before{opacity:1;transform:scale(1.08);}
+@media(max-width:700px){.project-list{--project-left:6cqw;--project-right:6cqw;}}
+@media(prefers-reduced-motion:reduce){.project::before{transition:none;transform:none!important;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
