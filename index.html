@@ -102,11 +102,11 @@
 @media(max-width:700px){#works-title{scroll-margin-top:20px;}}
 
 /* Extend the actual blue background upward; keep the lower edge and content fixed. */
-.work-header{position:relative;z-index:10;overflow:visible;box-shadow:0 0 0 0 var(--blue);transition:box-shadow .28s ease;}
+.work-header{cursor:pointer;position:relative;z-index:10;overflow:visible;box-shadow:0 0 0 0 var(--blue);transition:box-shadow .28s ease;}
 .work-header .work-cue{cursor:pointer;z-index:2;}
 .work-header .work-cue:hover{opacity:1;}
 @media(hover:hover){
- .work-header:hover,.work-header:focus-within{box-shadow:0 -24px 0 0 var(--blue);}
+ .work-header:hover,.work-header:focus-within{box-shadow:0 -7px 0 0 var(--blue);}
 }
 @media(prefers-reduced-motion:reduce){.work-header{transition:none;}}
 </style></head><body><main>
@@ -167,8 +167,9 @@
 (() => {
  const cue=document.querySelector('.work-cue');
  const heading=document.getElementById('works-title');
- if(!cue||!heading)return;
- cue.addEventListener('click',event=>{
+ const header=cue?.closest('.work-header');
+ if(!cue||!heading||!header)return;
+ header.addEventListener('click',event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
    const top=heading.getBoundingClientRect().top+window.scrollY;
