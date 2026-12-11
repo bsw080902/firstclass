@@ -86,9 +86,9 @@
 .project-title .original-link {display:inline-flex;align-items:center;justify-content:center;gap:.45em;}
 .project-title .original-link img {display:block;width:.9em;height:.9em;flex:none;}
 
-/* Hero text only: subtle inverse cursor parallax. The SW signature stays fixed. */
+/* Hero text and SW signature: subtle inverse cursor parallax. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-   .hero .hero-copy,.hero .nav{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
+   .hero .hero-copy,.hero .nav,.hero .signature{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
 }
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
