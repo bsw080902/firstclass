@@ -57,6 +57,15 @@
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Reveal the existing signature on first page load */
+@keyframes signature-reveal {
+  from {clip-path: inset(0 100% 0 0);}
+  to {clip-path: inset(0 0 0 0);}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .signature {animation:signature-reveal 1.8s ease-in-out both;}
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true">SW</div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a href="#projects">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag" href="shoppulmuone/index.html">website</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article><article class="project"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag" href="numate/index.html">Detail page</a></div><div class="tools" aria-label="사용 도구"><img src="img/Figmaicon.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubicon.svg" alt="GitHub"></a><span class="ai-icon" title="ChatGPT" aria-label="ChatGPT">AI</span></div></article></div></section>
