@@ -86,9 +86,9 @@
 .project-title .original-link {display:inline-flex;align-items:center;justify-content:center;gap:.45em;}
 .project-title .original-link img {display:block;width:.9em;height:.9em;flex:none;}
 
-/* Hero only: gentle inverse cursor parallax, independent of the writing animation. */
+/* Hero text only: subtle inverse cursor parallax. The SW signature stays fixed. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .hero .signature{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
+   .hero .hero-copy,.hero .nav{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
 }
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
@@ -117,15 +117,15 @@
 </script><script>
 (() => {
   const hero = document.querySelector('.hero');
-  const signature = hero?.querySelector('.signature');
+  const textLayer = hero;
   const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  if (!signature) return;
+  if (!textLayer) return;
   let frame = 0;
   let x = 0, y = 0;
   const apply = () => {
     frame = 0;
-    signature.style.setProperty('--hero-parallax-x', x.toFixed(2) + 'px');
-    signature.style.setProperty('--hero-parallax-y', y.toFixed(2) + 'px');
+    textLayer.style.setProperty('--hero-parallax-x', x.toFixed(2) + 'px');
+    textLayer.style.setProperty('--hero-parallax-y', y.toFixed(2) + 'px');
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
   const reset = () => { x = 0; y = 0; schedule(); };
@@ -135,8 +135,8 @@
     if (!rect.width || !rect.height) return;
     const nx = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
     const ny = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-    x = -nx * Math.min(32, rect.width * .022);
-    y = -ny * Math.min(22, rect.height * .035);
+    x = -nx * Math.min(6, rect.width * .004);
+    y = -ny * Math.min(4, rect.height * .006);
     schedule();
   }, {passive:true});
   hero.addEventListener('pointerleave', reset);
