@@ -168,30 +168,30 @@
   .work-header .work-cue {top:0;min-height:36px;justify-content:center;}
 }
 
-/* Scroll-triggered previews on phones and touch devices. */
+/* Mobile project accordion: full-width rows and fixed-size composited images. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
-  /* Reserve the expansion space once so the following section and document height do not jump. */
-  .project-list {display:block;position:relative;min-height:calc(var(--project-row) * 2 + 10cqw);overflow-anchor:none;background:var(--gray);}
-  .project {background:#fff;}
-  .project-list .project::before {will-change:opacity;}
-  .project {isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);height:var(--project-row);overflow-anchor:none;transition:height .55s cubic-bezier(.25,.1,.25,1);}
-  .project.is-visible {height:var(--expanded-row);}
-  /* Keep the preview at its final size; reveal it through the expanding row instead of resizing the image every frame. */
-  .project::before {z-index:0;top:50%;bottom:auto;height:var(--expanded-row);transform:translateY(-50%);transition:opacity .55s cubic-bezier(.25,.1,.25,1);}
-
-  .project .project-name,.project .original-link {transition:color .25s ease,border-color .25s ease,background-color .25s ease;}
-  .project .tools img,.project .original-link img {transition:filter .25s ease;}
-  .project:not(.is-visible)::before {opacity:0;}
-  .project:not(.is-visible) .project-name,.project:not(.is-visible) .original-link {color:#000;border-color:#000;}
-  .project:not(.is-visible) .tools img,.project:not(.is-visible) .original-link img {filter:grayscale(1);}
-  .project.is-visible::before {opacity:1;}
-  .project.is-visible .project-name {text-shadow:0 1px 5px #0008;}
-  .project.is-visible .project-name,.project.is-visible .original-link {color:#fff;border-color:#fff;opacity:1;}
-  .project.is-visible .tools img,.project.is-visible .original-link img {filter:grayscale(1) invert(1);}
-  .project.is-visible .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
-  .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
+  .project-list {display:block;position:relative;padding:0;min-height:calc(var(--project-row) * 2 + 10cqw);overflow-anchor:none;background:#fff;}
+  .project-list .project {
+    isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);
+    width:100%;height:var(--project-row);padding-inline:6cqw;
+    background:#fff;overflow:hidden;clip-path:none;overflow-anchor:none;
+    transition:height .5s cubic-bezier(.25,.1,.25,1);
+  }
+  .project-list .project.is-visible {height:var(--expanded-row);}
+  .project-list .project::before {
+    z-index:0;left:0;right:0;top:0;bottom:auto;
+    height:var(--expanded-row);transform:translateZ(0);
+    opacity:0;will-change:opacity;transition:opacity .5s ease;
+  }
+  .project-list .project.is-visible::before {opacity:1;}
+  .project-list .project .project-name,.project-list .project .original-link {color:#202820;border-color:#000;opacity:1;transition:color .25s ease,border-color .25s ease;}
+  .project-list .project .tools img,.project-list .project .original-link img {filter:grayscale(1);transition:none;}
+  .project-list .project.is-visible .project-name,.project-list .project.is-visible .original-link {color:#fff;border-color:#fff;}
+  .project-list .project.is-visible .tools img,.project-list .project.is-visible .original-link img {filter:grayscale(1) invert(1);}
+  .project-list .project.is-visible .original-link:focus-visible {background:#fff;color:#000;border-color:#fff;}
+  .project-list .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
 }
-@media(prefers-reduced-motion:reduce){.project,.project::before,.project .project-name,.project .original-link,.project .tools img,.project .original-link img{transition:none;}}
+@media(prefers-reduced-motion:reduce){.project-list .project,.project-list .project::before,.project-list .project .project-name,.project-list .project .original-link{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -274,51 +274,58 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
 </script><script>
 (() => {
   const mobile=matchMedia('(max-width:700px), (hover:none), (pointer:coarse)');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const list=document.querySelector('.project-list');
   if(!list)return;
   const rows=[...list.querySelectorAll('.project')];
   const probe=document.createElement('div');
   probe.setAttribute('aria-hidden','true');
-  probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;padding:0;border:0;height:var(--project-row);';
-  const viewportProbe=document.createElement('div');
-  viewportProbe.setAttribute('aria-hidden','true');
-  viewportProbe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:100svh;';
-  list.append(probe,viewportProbe);
-  let active=-1, frame=0, candidate=-1, pending=0, lastScroll=null;
+  probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--project-row);';
+  list.append(probe);
+  // Decode the previews before the first scroll-triggered fade.
+  const previews=['img/shoppulmuonebg.png','img/numatebg.png'].map(src=>{
+    const image=new Image();image.src=src;image.decode?.().catch(()=>{});return image;
+  });
+  let active=-1,frame=0,locked=false,release=0,lastSwitch=0;
   function apply(index){
-    active=index;
+    if(index===active)return;
+    active=index;lastSwitch=performance.now();
     rows.forEach((row,i)=>row.classList.toggle('is-visible',i===index));
   }
+  function center(){return (window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||window.innerHeight)/2;}
   function check(){
     frame=0;
-    if(!mobile.matches){clearTimeout(pending);pending=0;candidate=-1;apply(-1);lastScroll=null;return;}
+    if(!mobile.matches){apply(-1);return;}
+    if(locked)return;
     const base=probe.getBoundingClientRect().height;
     if(!base)return;
-    // Fixed viewport height and fixed stage coordinates: never read animating row edges.
-    const center=(viewportProbe.getBoundingClientRect().height||window.innerHeight)/2;
-    const y=center-list.getBoundingClientRect().top;
+    const y=center()-list.getBoundingClientRect().top;
     const extra=document.querySelector('main').getBoundingClientRect().width*.1;
-    const buffer=Math.min(30,base*.16);
-    // The split is fixed at the midpoint of the stage for both expanded states.
-    const split=base+extra/2;
-    const total=2*base+extra;
-    let next=-1;
-    if(y>=0&&y<total)next=y<split?0:1;
+    const split=base+extra/2,total=2*base+extra;
+    const buffer=Math.min(26,base*.14);
+    let next=y<0||y>=total?-1:y<split?0:1;
     if(active===0&&y>=-buffer&&y<split+buffer)next=0;
     if(active===1&&y>=split-buffer&&y<total+buffer)next=1;
-    if(next===active){clearTimeout(pending);pending=0;candidate=active;return;}
-    if(next===candidate&&pending)return;
-    clearTimeout(pending);
-    candidate=next;
-    pending=setTimeout(()=>{pending=0;apply(candidate);},85);
+    if(next===active)return;
+    const remaining=500-(performance.now()-lastSwitch);
+    if(!reduced.matches&&remaining>0){clearTimeout(release);release=setTimeout(schedule,remaining+10);return;}
+    apply(next);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
-  function onScroll(){
-    const y=window.scrollY;
-    if(lastScroll!==null&&Math.abs(y-lastScroll)<1)return;
-    lastScroll=y;schedule();
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
+  const header=document.querySelector('.work-header');
+  header?.addEventListener('click',event=>{
+    if(!mobile.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    clearTimeout(release);locked=true;apply(0);
+    const base=probe.getBoundingClientRect().height;
+    const extra=document.querySelector('main').getBoundingClientRect().width*.1;
+    const target=list.getBoundingClientRect().top+window.scrollY+(base+extra)/2-center();
+    window.scrollTo({top:Math.max(0,target),behavior:reduced.matches?'instant':'smooth'});
+    if(location.hash!=='#works-title')history.replaceState(null,'','#works-title');
+    release=setTimeout(()=>{locked=false;schedule();},reduced.matches?0:900);
+  },true);
+  window.addEventListener('touchstart',()=>{if(locked){locked=false;clearTimeout(release);schedule();}},{passive:true});
+  window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
   mobile.addEventListener?.('change',schedule);
