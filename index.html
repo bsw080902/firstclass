@@ -178,7 +178,7 @@
     --mobile-expanded:calc(var(--project-row) + 6cqw);
     width:100%;height:var(--project-row);padding-inline:6cqw;
     clip-path:none;overflow:hidden;overflow-anchor:none;
-    transition:height .55s cubic-bezier(.22,.61,.36,1);
+    transition:height .42s cubic-bezier(.25,.1,.25,1);
   }
   .project-list .project+.project {border-top:1px solid transparent;}
   .project-list .project+.project::after {
@@ -188,15 +188,18 @@
   .project-list .project::before {
     left:0;right:0;top:50%;bottom:auto;height:var(--mobile-expanded);
     transform:translateY(-50%);z-index:0;opacity:0;
-    transition:opacity .38s ease;pointer-events:none;
+    transition:opacity .42s cubic-bezier(.25,.1,.25,1);pointer-events:none;
   }
-  .project-list .project .project-name {color:var(--ink);opacity:1;}
+  .project-list .project .project-name {color:var(--ink);opacity:1;transition:color .18s ease;}
+  .project-list .project .project-title,.project-list .project .tools {z-index:2;}
+  .project-list .project .tools img,.project-list .project .original-link img {transition:none;}
   .project-list .project .original-link {color:#000;border-color:#000;}
   .project-list .project .tools img,.project-list .project .original-link img {filter:grayscale(1);}
   .project-list .project.scroll-active {height:var(--mobile-expanded);}
   .project-list .project.scroll-active::before {opacity:1;}
+  .project-list .project.scroll-active .project-title,.project-list .project.scroll-active .tools {background:transparent;}
   .project-list .project.scroll-active .project-name,
-  .project-list .project.scroll-active .original-link {color:#fff;border-color:#fff;opacity:1;}
+  .project-list .project.scroll-active .original-link {color:#fff;border-color:#fff;opacity:1;text-shadow:0 1px 3px #0009;}
   .project-list .project.scroll-active .tools img,
   .project-list .project.scroll-active .original-link img {filter:grayscale(1) invert(1);}
   .project-list .project.scroll-active .original-link:focus-visible {background:#fff;color:#000;border-color:#fff;}
@@ -294,46 +297,52 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
   if(!list||!main)return;
   const rows=Array.from(list.querySelectorAll('.project'));
   if(!rows.length)return;
-  // Measure the original, collapsed height independently of animated cards.
   const probe=document.createElement('div');
   probe.setAttribute('aria-hidden','true');
   probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--project-row);padding:0;border:0;';
-  list.append(probe);
+  const view=document.createElement('div');
+  view.setAttribute('aria-hidden','true');
+  view.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:100svh;';
+  list.append(probe,view);
   const images=['img/shoppulmuonebg.png','img/numatebg.png'].map(src=>{
-    const img=new Image();img.src=src;return img;
+    const img=new Image();img.src=src;img.decode?.().catch(()=>{});return img;
   });
-  let active=-1,frame=0;
-  function update(){
-    frame=0;
-    if(!mobile.matches){
-      rows.forEach(row=>row.classList.remove('scroll-active'));
-      active=-1;return;
-    }
-    const base=probe.getBoundingClientRect().height;
-    if(!base)return;
-    const extra=main.getBoundingClientRect().width*.06;
-    // Use the collapsed layout for the activation boundaries. The middle
-    // boundary stays fixed even while the two rows exchange their heights.
-    const viewport=window.visualViewport;
-    const center=(viewport?.offsetTop||0)+(viewport?.height||window.innerHeight)/2;
-    const y=center-list.getBoundingClientRect().top;
-    const gap=Math.min(24,base*.1);
-    const split=base+extra/2;
-    const end=base*rows.length;
-    let next=-1;
-    if(y>=0&&y<end)next=y<split?0:Math.min(1,rows.length-1);
-    if(active===0&&y>=-gap&&y<split+gap)next=0;
-    if(active===1&&y>=split-gap&&y<end+extra+gap)next=1;
+  let active=-1,frame=0,lastY=null,settle=0;
+  function apply(next){
     if(next===active)return;
     active=next;
     rows.forEach((row,i)=>row.classList.toggle('scroll-active',i===active));
   }
+  function update(){
+    frame=0;
+    if(!mobile.matches){apply(-1);return;}
+    const base=probe.getBoundingClientRect().height;
+    if(!base)return;
+    const extra=main.getBoundingClientRect().width*.06;
+    const center=(view.getBoundingClientRect().height||window.innerHeight)/2;
+    const y=center-list.getBoundingClientRect().top;
+    const gap=Math.min(36,base*.14);
+    const split=base+extra/2;
+    const end=base*rows.length;
+    let next=y<0||y>=end?-1:y<split?0:Math.min(1,rows.length-1);
+    if(active===0&&y>=-gap&&y<split+gap)next=0;
+    if(active===1&&y>=split-gap&&y<end+extra+gap)next=1;
+    apply(next);
+  }
   function schedule(){if(!frame)frame=requestAnimationFrame(update);}
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
+  function scroll(){
+    const y=window.scrollY;
+    if(lastY!==null&&Math.abs(y-lastY)<2)return;
+    lastY=y;
+    // Wait for a short gap in the gesture before starting a full transition.
+    // This prevents repeated partial opening and closing during rapid swipes.
+    clearTimeout(settle);
+    settle=setTimeout(schedule,85);
+  }
+  window.addEventListener('scroll',scroll,{passive:true});
+  window.addEventListener('resize',()=>{clearTimeout(settle);settle=setTimeout(schedule,120);},{passive:true});
   window.addEventListener('pageshow',schedule);
   mobile.addEventListener?.('change',schedule);
-  window.visualViewport?.addEventListener('resize',schedule);
   schedule();
 })();
 </script></body></html>
