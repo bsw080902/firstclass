@@ -168,14 +168,17 @@
   .work-header .work-cue {top:0;min-height:36px;justify-content:center;}
 }
 
-/* Touch devices: reveal project previews on entering the viewport. */
-@media (hover:none), (pointer:coarse) {
+/* Scroll-triggered previews on phones and touch devices. */
+@media (max-width:700px), (hover:none), (pointer:coarse) {
+  .project {isolation:isolate;}
+  .project::before {z-index:0;transition:opacity .65s ease;}
   .project.is-visible::before {opacity:1;}
   .project.is-visible .project-name,.project.is-visible .original-link {color:#fff;border-color:#fff;opacity:1;}
   .project.is-visible .tools img,.project.is-visible .original-link img {filter:grayscale(1) invert(1);}
   .project.is-visible .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
   .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
 }
+@media(prefers-reduced-motion:reduce){.project::before{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -257,20 +260,26 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
 });
 </script><script>
 (() => {
-  const touch=matchMedia('(hover:none), (pointer:coarse)');
-  const rows=document.querySelectorAll('.project-list .project');
-  if(!touch.matches)return;
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    rows.forEach(row=>row.classList.add('is-visible'));return;
-  }
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+  const mobile=matchMedia('(max-width:700px), (hover:none), (pointer:coarse)');
+  const rows=[...document.querySelectorAll('.project-list .project')];
+  let frame=0;
+  function check(){
+    frame=0;
+    if(!mobile.matches)return;
+    const height=window.visualViewport?.height || window.innerHeight;
+    rows.forEach(row=>{
+      if(row.classList.contains('is-visible'))return;
+      const rect=row.getBoundingClientRect();
+      if(rect.top < height-Math.min(rect.height*.18,60) && rect.bottom>0)
+        row.classList.add('is-visible');
     });
-  },{threshold:.2});
-  rows.forEach(row=>observer.observe(row));
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(check);}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  window.visualViewport?.addEventListener('scroll',schedule);
+  schedule();
 })();
 </script></body></html>
