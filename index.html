@@ -141,7 +141,7 @@
 @media(hover:hover) and (pointer:fine) and (min-width:701px){
  .project:hover{height:calc(var(--project-row) + 6cqw);}
 }
-@media(max-width:700px){.project-list{--project-left:6cqw;--project-right:6cqw;--project-row:clamp(140px,22svh,220px);}}
+@media(max-width:700px){.project-list{--project-left:6cqw;--project-right:6cqw;--project-row:35svh;}}
 @media(prefers-reduced-motion:reduce){.project,.project::before{transition:none;}}
 
 /* Make the full project row clickable, while preserving its independent links. */
@@ -167,31 +167,6 @@
   .work-header {justify-content:flex-start;padding-top:20px;}
   .work-header .work-cue {top:0;min-height:36px;justify-content:center;}
 }
-
-/* Mobile project accordion: full-width rows and fixed-size composited images. */
-@media (max-width:700px), (hover:none), (pointer:coarse) {
-  .project-list {display:block;position:relative;padding:0;min-height:calc(var(--project-row) * 2 + 10cqw);overflow-anchor:none;background:#fff;}
-  .project-list .project {
-    isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);
-    width:100%;height:var(--project-row);padding-inline:6cqw;
-    background:#fff;overflow:hidden;clip-path:none;overflow-anchor:none;
-    transition:height .5s cubic-bezier(.25,.1,.25,1);
-  }
-  .project-list .project.is-visible {height:var(--expanded-row);}
-  .project-list .project::before {
-    z-index:0;left:0;right:0;top:0;bottom:auto;
-    height:var(--expanded-row);transform:translateZ(0);
-    opacity:0;will-change:opacity;transition:opacity .5s ease;
-  }
-  .project-list .project.is-visible::before {opacity:1;}
-  .project-list .project .project-name,.project-list .project .original-link {color:#202820;border-color:#000;opacity:1;transition:color .25s ease,border-color .25s ease;}
-  .project-list .project .tools img,.project-list .project .original-link img {filter:grayscale(1);transition:none;}
-  .project-list .project.is-visible .project-name,.project-list .project.is-visible .original-link {color:#fff;border-color:#fff;}
-  .project-list .project.is-visible .tools img,.project-list .project.is-visible .original-link img {filter:grayscale(1) invert(1);}
-  .project-list .project.is-visible .original-link:focus-visible {background:#fff;color:#000;border-color:#fff;}
-  .project-list .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
-}
-@media(prefers-reduced-motion:reduce){.project-list .project,.project-list .project::before,.project-list .project .project-name,.project-list .project .original-link{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -271,64 +246,4 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
    location.href=link.href;
  });
 });
-</script><script>
-(() => {
-  const mobile=matchMedia('(max-width:700px), (hover:none), (pointer:coarse)');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const list=document.querySelector('.project-list');
-  if(!list)return;
-  const rows=[...list.querySelectorAll('.project')];
-  const probe=document.createElement('div');
-  probe.setAttribute('aria-hidden','true');
-  probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--project-row);';
-  list.append(probe);
-  // Decode the previews before the first scroll-triggered fade.
-  const previews=['img/shoppulmuonebg.png','img/numatebg.png'].map(src=>{
-    const image=new Image();image.src=src;image.decode?.().catch(()=>{});return image;
-  });
-  let active=-1,frame=0,locked=false,release=0,lastSwitch=0;
-  function apply(index){
-    if(index===active)return;
-    active=index;lastSwitch=performance.now();
-    rows.forEach((row,i)=>row.classList.toggle('is-visible',i===index));
-  }
-  function center(){return (window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||window.innerHeight)/2;}
-  function check(){
-    frame=0;
-    if(!mobile.matches){apply(-1);return;}
-    if(locked)return;
-    const base=probe.getBoundingClientRect().height;
-    if(!base)return;
-    const y=center()-list.getBoundingClientRect().top;
-    const extra=document.querySelector('main').getBoundingClientRect().width*.1;
-    const split=base+extra/2,total=2*base+extra;
-    const buffer=Math.min(26,base*.14);
-    let next=y<0||y>=total?-1:y<split?0:1;
-    if(active===0&&y>=-buffer&&y<split+buffer)next=0;
-    if(active===1&&y>=split-buffer&&y<total+buffer)next=1;
-    if(next===active)return;
-    const remaining=500-(performance.now()-lastSwitch);
-    if(!reduced.matches&&remaining>0){clearTimeout(release);release=setTimeout(schedule,remaining+10);return;}
-    apply(next);
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(check);}
-  const header=document.querySelector('.work-header');
-  header?.addEventListener('click',event=>{
-    if(!mobile.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();event.stopImmediatePropagation();
-    clearTimeout(release);locked=true;apply(0);
-    const base=probe.getBoundingClientRect().height;
-    const extra=document.querySelector('main').getBoundingClientRect().width*.1;
-    const target=list.getBoundingClientRect().top+window.scrollY+(base+extra)/2-center();
-    window.scrollTo({top:Math.max(0,target),behavior:reduced.matches?'instant':'smooth'});
-    if(location.hash!=='#works-title')history.replaceState(null,'','#works-title');
-    release=setTimeout(()=>{locked=false;schedule();},reduced.matches?0:900);
-  },true);
-  window.addEventListener('touchstart',()=>{if(locked){locked=false;clearTimeout(release);schedule();}},{passive:true});
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  window.addEventListener('pageshow',schedule);
-  mobile.addEventListener?.('change',schedule);
-  schedule();
-})();
 </script></body></html>
