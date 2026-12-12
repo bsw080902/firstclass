@@ -171,7 +171,10 @@
 /* Scroll-triggered previews on phones and touch devices. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
   .project {isolation:isolate;}
-  .project::before {z-index:0;transition:opacity .65s ease;}
+  .project::before {z-index:0;transition:opacity .45s ease;}
+  .project:not(.is-visible)::before {opacity:0;}
+  .project:not(.is-visible) .project-name,.project:not(.is-visible) .original-link {color:#000;border-color:#000;}
+  .project:not(.is-visible) .tools img,.project:not(.is-visible) .original-link img {filter:grayscale(1);}
   .project.is-visible::before {opacity:1;}
   .project.is-visible .project-name,.project.is-visible .original-link {color:#fff;border-color:#fff;opacity:1;}
   .project.is-visible .tools img,.project.is-visible .original-link img {filter:grayscale(1) invert(1);}
@@ -268,10 +271,9 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
     if(!mobile.matches)return;
     const height=window.visualViewport?.height || window.innerHeight;
     rows.forEach(row=>{
-      if(row.classList.contains('is-visible'))return;
       const rect=row.getBoundingClientRect();
-      if(rect.top < height-Math.min(rect.height*.18,60) && rect.bottom>0)
-        row.classList.add('is-visible');
+      const center=(window.visualViewport?.offsetTop || 0)+height/2;
+      row.classList.toggle('is-visible',rect.top<=center && rect.bottom>center);
     });
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
