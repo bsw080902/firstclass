@@ -167,6 +167,46 @@
   .work-header {justify-content:flex-start;padding-top:20px;}
   .work-header .work-cue {top:0;min-height:36px;justify-content:center;}
 }
+
+/* Mobile project scroll preview: same expansion as desktop hover. */
+@media (max-width:700px) {
+  .project-list {
+    position:relative;display:block;height:auto;min-height:0;
+    padding:0;background:#fff;overflow-anchor:none;
+  }
+  .project-list .project {
+    --mobile-expanded:calc(var(--project-row) + 6cqw);
+    width:100%;height:var(--project-row);padding-inline:6cqw;
+    clip-path:none;overflow:hidden;overflow-anchor:none;
+    transition:height .55s cubic-bezier(.22,.61,.36,1);
+  }
+  .project-list .project+.project {border-top:1px solid transparent;}
+  .project-list .project+.project::after {
+    content:"";position:absolute;top:0;left:6cqw;right:6cqw;height:1px;
+    background:#ddd;pointer-events:none;z-index:2;
+  }
+  .project-list .project::before {
+    left:0;right:0;top:50%;bottom:auto;height:var(--mobile-expanded);
+    transform:translateY(-50%);z-index:0;opacity:0;
+    transition:opacity .38s ease;pointer-events:none;
+  }
+  .project-list .project .project-name {color:var(--ink);opacity:1;}
+  .project-list .project .original-link {color:#000;border-color:#000;}
+  .project-list .project .tools img,.project-list .project .original-link img {filter:grayscale(1);}
+  .project-list .project.scroll-active {height:var(--mobile-expanded);}
+  .project-list .project.scroll-active::before {opacity:1;}
+  .project-list .project.scroll-active .project-name,
+  .project-list .project.scroll-active .original-link {color:#fff;border-color:#fff;opacity:1;}
+  .project-list .project.scroll-active .tools img,
+  .project-list .project.scroll-active .original-link img {filter:grayscale(1) invert(1);}
+  .project-list .project.scroll-active .original-link:focus-visible {background:#fff;color:#000;border-color:#fff;}
+  .project-list .project.scroll-active .original-link:focus-visible img {filter:brightness(0);}
+  @media(prefers-reduced-motion:reduce){
+    .project-list .project,.project-list .project::before,
+    .project-list .project .project-name,.project-list .project .original-link,
+    .project-list .project .tools img,.project-list .project .original-link img {transition:none;}
+  }
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -246,4 +286,54 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
    location.href=link.href;
  });
 });
+</script><script>
+(() => {
+  const mobile=matchMedia('(max-width:700px)');
+  const list=document.querySelector('.project-list');
+  const main=document.querySelector('main');
+  if(!list||!main)return;
+  const rows=Array.from(list.querySelectorAll('.project'));
+  if(!rows.length)return;
+  // Measure the original, collapsed height independently of animated cards.
+  const probe=document.createElement('div');
+  probe.setAttribute('aria-hidden','true');
+  probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--project-row);padding:0;border:0;';
+  list.append(probe);
+  const images=['img/shoppulmuonebg.png','img/numatebg.png'].map(src=>{
+    const img=new Image();img.src=src;return img;
+  });
+  let active=-1,frame=0;
+  function update(){
+    frame=0;
+    if(!mobile.matches){
+      rows.forEach(row=>row.classList.remove('scroll-active'));
+      active=-1;return;
+    }
+    const base=probe.getBoundingClientRect().height;
+    if(!base)return;
+    const extra=main.getBoundingClientRect().width*.06;
+    // Use the collapsed layout for the activation boundaries. The middle
+    // boundary stays fixed even while the two rows exchange their heights.
+    const viewport=window.visualViewport;
+    const center=(viewport?.offsetTop||0)+(viewport?.height||window.innerHeight)/2;
+    const y=center-list.getBoundingClientRect().top;
+    const gap=Math.min(24,base*.1);
+    const split=base+extra/2;
+    const end=base*rows.length;
+    let next=-1;
+    if(y>=0&&y<end)next=y<split?0:Math.min(1,rows.length-1);
+    if(active===0&&y>=-gap&&y<split+gap)next=0;
+    if(active===1&&y>=split-gap&&y<end+extra+gap)next=1;
+    if(next===active)return;
+    active=next;
+    rows.forEach((row,i)=>row.classList.toggle('scroll-active',i===active));
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  mobile.addEventListener?.('change',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  schedule();
+})();
 </script></body></html>
