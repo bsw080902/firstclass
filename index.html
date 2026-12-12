@@ -170,18 +170,22 @@
 
 /* Scroll-triggered previews on phones and touch devices. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
-  .project-list {display:block;min-height:0;overflow-anchor:none;}
-  .project {isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);height:var(--project-row);overflow-anchor:none;transition:height .65s cubic-bezier(.22,.61,.36,1);}
+  /* Reserve the expansion space once so the following section and document height do not jump. */
+  .project-list {display:block;position:relative;min-height:calc(var(--project-row) * 2 + 10cqw);overflow-anchor:none;background:var(--gray);}
+  .project {background:#fff;}
+  .project-list .project::before {will-change:opacity;}
+  .project {isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);height:var(--project-row);overflow-anchor:none;transition:height .55s cubic-bezier(.25,.1,.25,1);}
   .project.is-visible {height:var(--expanded-row);}
   /* Keep the preview at its final size; reveal it through the expanding row instead of resizing the image every frame. */
-  .project::before {z-index:0;top:50%;bottom:auto;height:var(--expanded-row);transform:translateY(-50%);transition:opacity .65s cubic-bezier(.22,.61,.36,1);}
+  .project::before {z-index:0;top:50%;bottom:auto;height:var(--expanded-row);transform:translateY(-50%);transition:opacity .55s cubic-bezier(.25,.1,.25,1);}
 
-  .project .project-name,.project .original-link {transition:color .45s ease,border-color .45s ease,background-color .25s ease;}
-  .project .tools img,.project .original-link img {transition:filter .45s ease;}
+  .project .project-name,.project .original-link {transition:color .25s ease,border-color .25s ease,background-color .25s ease;}
+  .project .tools img,.project .original-link img {transition:filter .25s ease;}
   .project:not(.is-visible)::before {opacity:0;}
   .project:not(.is-visible) .project-name,.project:not(.is-visible) .original-link {color:#000;border-color:#000;}
   .project:not(.is-visible) .tools img,.project:not(.is-visible) .original-link img {filter:grayscale(1);}
   .project.is-visible::before {opacity:1;}
+  .project.is-visible .project-name {text-shadow:0 1px 5px #0008;}
   .project.is-visible .project-name,.project.is-visible .original-link {color:#fff;border-color:#fff;opacity:1;}
   .project.is-visible .tools img,.project.is-visible .original-link img {filter:grayscale(1) invert(1);}
   .project.is-visible .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
@@ -273,54 +277,50 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
   const list=document.querySelector('.project-list');
   if(!list)return;
   const rows=[...list.querySelectorAll('.project')];
-  // Measure collapsed row heights with an invisible probe, not the animating rows.
   const probe=document.createElement('div');
+  probe.setAttribute('aria-hidden','true');
   probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;padding:0;border:0;height:var(--project-row);';
-  list.append(probe);
-  let active=null, frame=0;
+  const viewportProbe=document.createElement('div');
+  viewportProbe.setAttribute('aria-hidden','true');
+  viewportProbe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:0;height:100svh;';
+  list.append(probe,viewportProbe);
+  let active=-1, frame=0, candidate=-1, pending=0, lastScroll=null;
+  function apply(index){
+    active=index;
+    rows.forEach((row,i)=>row.classList.toggle('is-visible',i===index));
+  }
   function check(){
     frame=0;
-    if(!mobile.matches){
-      rows.forEach(row=>row.classList.remove('is-visible'));
-      active=null;return;
-    }
-    const viewport=window.visualViewport;
-    const height=viewport?.height||window.innerHeight;
-    const center=(viewport?.offsetTop||0)+height/2;
-    const box=list.getBoundingClientRect();
+    if(!mobile.matches){clearTimeout(pending);pending=0;candidate=-1;apply(-1);lastScroll=null;return;}
     const base=probe.getBoundingClientRect().height;
     if(!base)return;
-    const expanded=base+document.querySelector('main').getBoundingClientRect().width*.1;
-    const buffer=Math.min(24,base*.13);
-    let next=active;
-    // Use the target layout (not intermediate CSS transition geometry).
-    // This keeps the trigger stable while opening and closing.
-    const bounds=rows.map((row,i)=>{
-      const top=box.top+i*base;
-      return {row,top,bottom:top+base};
-    });
-    if(active){
-      const i=rows.indexOf(active);
-      const boundsActive=bounds[i];
-      if(center<boundsActive.top-buffer||center>boundsActive.bottom+buffer)next=null;
-    }
-    if(!next){
-      const candidate=bounds.find(b=>center>=b.top&&center<b.bottom);
-      next=candidate?.row||null;
-      // Preserve the expanded last row until its actual final edge is passed.
-      if(!next&&active===rows[rows.length-1]&&center>=bounds[bounds.length-1].bottom&&center<=bounds[bounds.length-1].top+expanded+buffer)next=active;
-    }
-    if(next!==active){
-      active=next;
-      rows.forEach(row=>row.classList.toggle('is-visible',row===active));
-    }
+    // Fixed viewport height and fixed stage coordinates: never read animating row edges.
+    const center=(viewportProbe.getBoundingClientRect().height||window.innerHeight)/2;
+    const y=center-list.getBoundingClientRect().top;
+    const extra=document.querySelector('main').getBoundingClientRect().width*.1;
+    const buffer=Math.min(30,base*.16);
+    // The split is fixed at the midpoint of the stage for both expanded states.
+    const split=base+extra/2;
+    const total=2*base+extra;
+    let next=-1;
+    if(y>=0&&y<total)next=y<split?0:1;
+    if(active===0&&y>=-buffer&&y<split+buffer)next=0;
+    if(active===1&&y>=split-buffer&&y<total+buffer)next=1;
+    if(next===active){clearTimeout(pending);pending=0;candidate=active;return;}
+    if(next===candidate&&pending)return;
+    clearTimeout(pending);
+    candidate=next;
+    pending=setTimeout(()=>{pending=0;apply(candidate);},85);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
-  window.addEventListener('scroll',schedule,{passive:true});
+  function onScroll(){
+    const y=window.scrollY;
+    if(lastScroll!==null&&Math.abs(y-lastScroll)<1)return;
+    lastScroll=y;schedule();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
-  window.visualViewport?.addEventListener('resize',schedule);
-  window.visualViewport?.addEventListener('scroll',schedule);
   mobile.addEventListener?.('change',schedule);
   schedule();
 })();
