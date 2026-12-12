@@ -141,7 +141,7 @@
 @media(hover:hover) and (pointer:fine) and (min-width:701px){
  .project:hover{height:calc(var(--project-row) + 6cqw);}
 }
-@media(max-width:700px){.project-list{--project-left:6cqw;--project-right:6cqw;--project-row:35svh;}}
+@media(max-width:700px){.project-list{--project-left:6cqw;--project-right:6cqw;--project-row:clamp(140px,22svh,220px);}}
 @media(prefers-reduced-motion:reduce){.project,.project::before{transition:none;}}
 
 /* Make the full project row clickable, while preserving its independent links. */
@@ -170,7 +170,9 @@
 
 /* Scroll-triggered previews on phones and touch devices. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
-  .project {isolation:isolate;}
+  .project-list {min-height:0;grid-template-rows:auto auto;align-content:start;overflow-anchor:none;}
+  .project {isolation:isolate;height:var(--project-row);overflow-anchor:none;}
+  .project.is-visible {height:calc(var(--project-row) + 12cqw);}
   .project::before {z-index:0;transition:opacity .45s ease;}
   .project:not(.is-visible)::before {opacity:0;}
   .project:not(.is-visible) .project-name,.project:not(.is-visible) .original-link {color:#000;border-color:#000;}
@@ -268,13 +270,14 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
   let frame=0;
   function check(){
     frame=0;
-    if(!mobile.matches)return;
+    if(!mobile.matches){rows.forEach(row=>row.classList.remove('is-visible'));return;}
     const height=window.visualViewport?.height || window.innerHeight;
-    rows.forEach(row=>{
+    const center=(window.visualViewport?.offsetTop || 0)+height/2;
+    const active=rows.find(row=>{
       const rect=row.getBoundingClientRect();
-      const center=(window.visualViewport?.offsetTop || 0)+height/2;
-      row.classList.toggle('is-visible',rect.top<=center && rect.bottom>center);
+      return rect.top<=center && rect.bottom>center;
     });
+    rows.forEach(row=>row.classList.toggle('is-visible',row===active));
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
   window.addEventListener('scroll',schedule,{passive:true});
