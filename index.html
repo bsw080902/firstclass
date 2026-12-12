@@ -168,13 +168,13 @@
   .work-header .work-cue {top:0;min-height:36px;justify-content:center;}
 }
 
-/* Touch devices: keep the desktop project preview visible without hovering. */
+/* Touch devices: reveal project previews on entering the viewport. */
 @media (hover:none), (pointer:coarse) {
-  .project::before {opacity:1;}
-  .project .project-name,.project .original-link {color:#fff;border-color:#fff;opacity:1;}
-  .project .tools img,.project .original-link img {filter:grayscale(1) invert(1);}
-  .project .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
-  .project .original-link:focus-visible img {filter:brightness(0);}
+  .project.is-visible::before {opacity:1;}
+  .project.is-visible .project-name,.project.is-visible .original-link {color:#fff;border-color:#fff;opacity:1;}
+  .project.is-visible .tools img,.project.is-visible .original-link img {filter:grayscale(1) invert(1);}
+  .project.is-visible .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
+  .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
 }
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
@@ -255,4 +255,22 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
    location.href=link.href;
  });
 });
+</script><script>
+(() => {
+  const touch=matchMedia('(hover:none), (pointer:coarse)');
+  const rows=document.querySelectorAll('.project-list .project');
+  if(!touch.matches)return;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rows.forEach(row=>row.classList.add('is-visible'));return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.2});
+  rows.forEach(row=>observer.observe(row));
+})();
 </script></body></html>
