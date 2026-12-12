@@ -171,9 +171,11 @@
 /* Scroll-triggered previews on phones and touch devices. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
   .project-list {min-height:0;grid-template-rows:auto auto;align-content:start;overflow-anchor:none;}
-  .project {isolation:isolate;height:var(--project-row);overflow-anchor:none;transition:height .6s cubic-bezier(.25,.7,.25,1);}
-  .project.is-visible {height:calc(var(--project-row) + 10cqw);}
-  .project::before {z-index:0;transition:opacity .6s cubic-bezier(.25,.7,.25,1);}
+  .project {isolation:isolate;--expanded-row:calc(var(--project-row) + 10cqw);height:var(--project-row);overflow-anchor:none;transition:height .72s cubic-bezier(.45,0,.25,1);}
+  .project.is-visible {height:var(--expanded-row);}
+  /* Keep the preview at its final size; reveal it through the expanding row instead of resizing the image every frame. */
+  .project::before {z-index:0;top:50%;bottom:auto;height:var(--expanded-row);transform:translateY(-50%);transition:opacity .48s ease;}
+  .project.is-visible::before {transition-delay:.08s;}
   .project .project-name,.project .original-link {transition:color .45s ease,border-color .45s ease,background-color .25s ease;}
   .project .tools img,.project .original-link img {transition:filter .45s ease;}
   .project:not(.is-visible)::before {opacity:0;}
@@ -295,8 +297,8 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
     }
     active=next;
     rows.forEach(row=>row.classList.toggle('is-visible',row===active));
-    lockedUntil=performance.now()+620;
-    clearTimeout(retry);retry=setTimeout(schedule,640);
+    lockedUntil=performance.now()+740;
+    clearTimeout(retry);retry=setTimeout(schedule,760);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
   window.addEventListener('scroll',schedule,{passive:true});
