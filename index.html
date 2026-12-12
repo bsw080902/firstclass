@@ -171,9 +171,11 @@
 /* Scroll-triggered previews on phones and touch devices. */
 @media (max-width:700px), (hover:none), (pointer:coarse) {
   .project-list {min-height:0;grid-template-rows:auto auto;align-content:start;overflow-anchor:none;}
-  .project {isolation:isolate;height:var(--project-row);overflow-anchor:none;}
-  .project.is-visible {height:calc(var(--project-row) + 12cqw);}
-  .project::before {z-index:0;transition:opacity .45s ease;}
+  .project {isolation:isolate;height:var(--project-row);overflow-anchor:none;transition:height .6s cubic-bezier(.25,.7,.25,1);}
+  .project.is-visible {height:calc(var(--project-row) + 10cqw);}
+  .project::before {z-index:0;transition:opacity .6s cubic-bezier(.25,.7,.25,1);}
+  .project .project-name,.project .original-link {transition:color .45s ease,border-color .45s ease,background-color .25s ease;}
+  .project .tools img,.project .original-link img {transition:filter .45s ease;}
   .project:not(.is-visible)::before {opacity:0;}
   .project:not(.is-visible) .project-name,.project:not(.is-visible) .original-link {color:#000;border-color:#000;}
   .project:not(.is-visible) .tools img,.project:not(.is-visible) .original-link img {filter:grayscale(1);}
@@ -183,7 +185,7 @@
   .project.is-visible .original-link:focus-visible {background-color:#fff;color:#000;border-color:#fff;}
   .project.is-visible .original-link:focus-visible img {filter:brightness(0);}
 }
-@media(prefers-reduced-motion:reduce){.project::before{transition:none;}}
+@media(prefers-reduced-motion:reduce){.project,.project::before,.project .project-name,.project .original-link,.project .tools img,.project .original-link img{transition:none;}}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -267,17 +269,34 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
 (() => {
   const mobile=matchMedia('(max-width:700px), (hover:none), (pointer:coarse)');
   const rows=[...document.querySelectorAll('.project-list .project')];
-  let frame=0;
+  let frame=0, active=null, lockedUntil=0, retry=0;
   function check(){
     frame=0;
-    if(!mobile.matches){rows.forEach(row=>row.classList.remove('is-visible'));return;}
-    const height=window.visualViewport?.height || window.innerHeight;
-    const center=(window.visualViewport?.offsetTop || 0)+height/2;
-    const active=rows.find(row=>{
-      const rect=row.getBoundingClientRect();
-      return rect.top<=center && rect.bottom>center;
-    });
+    if(!mobile.matches){
+      rows.forEach(row=>row.classList.remove('is-visible'));
+      active=null;lockedUntil=0;clearTimeout(retry);return;
+    }
+    const viewport=window.visualViewport;
+    const height=viewport?.height || window.innerHeight;
+    const center=(viewport?.offsetTop || 0)+height/2;
+    const buffer=Math.min(32,height*.04);
+    const rect=active?.getBoundingClientRect();
+    // Keep the active row until it has cleared the center by a small margin.
+    if(rect && rect.top<=center+buffer && rect.bottom>=center-buffer)return;
+    const next=rows.find(row=>{
+      const r=row.getBoundingClientRect();
+      return r.top<=center && r.bottom>center;
+    })||null;
+    if(next===active)return;
+    // Prevent the moving boundary from repeatedly toggling during a height transition.
+    const remaining=lockedUntil-performance.now();
+    if(remaining>0){
+      clearTimeout(retry);retry=setTimeout(schedule,remaining+20);return;
+    }
+    active=next;
     rows.forEach(row=>row.classList.toggle('is-visible',row===active));
+    lockedUntil=performance.now()+620;
+    clearTimeout(retry);retry=setTimeout(schedule,640);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(check);}
   window.addEventListener('scroll',schedule,{passive:true});
