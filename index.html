@@ -172,14 +172,15 @@
 /* Mobile project scroll preview: same expansion as desktop hover. */
 @media (max-width:700px) {
   .project-list {
+    --project-row:clamp(132px,27svh,250px);--mobile-extra:12cqw;
     position:relative;display:block;height:auto;min-height:0;
     padding:0;background:#fff;overflow-anchor:none;
   }
   .project-list .project {
-    --mobile-expanded:calc(var(--project-row) + 6cqw);
-    width:100%;height:var(--project-row);padding-inline:6cqw;
+    --mobile-expanded:calc(var(--project-row) + var(--mobile-extra));
+    width:100%;height:var(--project-row);padding:20px 6cqw;
     clip-path:none;overflow:hidden;overflow-anchor:none;
-    transition:height .35s cubic-bezier(.4,0,.2,1);
+    transition:height .42s cubic-bezier(.22,.61,.36,1);
   }
   .project-list .project+.project {border-top:1px solid transparent;}
   .project-list .project+.project::after {
@@ -189,7 +190,7 @@
   .project-list .project::before {display:none;}
   .project-list .project .mobile-preview {
     display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-    opacity:0;will-change:opacity;transition:opacity .38s ease-in-out;
+    opacity:0;will-change:opacity;transition:opacity .23s cubic-bezier(.22,.61,.36,1);
   }
   .mobile-preview img {
     position:absolute;top:50%;left:0;width:100%;max-width:none;
@@ -202,8 +203,8 @@
   .project-list .project .project-title,.project-list .project .tools {z-index:2;}
   .project-list .project .project-name,.project-list .project .original-link {text-shadow:none;}
   .project-list .project.scroll-active .tools img,.project-list .project.scroll-active .original-link img {filter:grayscale(1) invert(1) drop-shadow(0 1px 1px #0008);}
-  .project-list .project .tools img,.project-list .project .original-link img {transition:filter .35s cubic-bezier(.4,0,.2,1);}
-  .project-list .project .original-link {color:#000;border-color:#000;transition:color .35s cubic-bezier(.4,0,.2,1),border-color .35s cubic-bezier(.4,0,.2,1);}
+  .project-list .project .tools img,.project-list .project .original-link img {transition:filter .23s cubic-bezier(.22,.61,.36,1);}
+  .project-list .project .original-link {color:#000;border-color:#000;transition:color .23s cubic-bezier(.22,.61,.36,1),border-color .23s cubic-bezier(.22,.61,.36,1);}
   .project-list .project .tools img,.project-list .project .original-link img {filter:grayscale(1);}
   .project-list .project.scroll-active {height:var(--mobile-expanded);}
   .project-list .project.scroll-active .project-title,.project-list .project.scroll-active .tools {background:transparent;}
@@ -332,11 +333,11 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
     }
     const base=probe.getBoundingClientRect().height;
     if(!base)return;
-    const extra=main.getBoundingClientRect().width*.06;
+    const extra=main.getBoundingClientRect().width*.12;
     const center=(view.getBoundingClientRect().height||window.innerHeight)/2;
     const y=center-list.getBoundingClientRect().top;
     // Fixed symmetric hysteresis, independent of animated row geometry.
-    const margin=Math.min(38,base*.16);
+    const margin=Math.min(16,base*.08);
     const total=base*rows.length;
     const split=base+extra/2;
     let next=-1;
