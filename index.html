@@ -151,6 +151,15 @@
 .project .original-link{transition:background-color .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease;}
 .project .original-link:hover,.project .original-link:focus-visible{background-color:#fff;color:#000;border-color:#fff;opacity:1;}
 .project .original-link:hover img,.project .original-link:focus-visible img{filter:brightness(0);}
+
+/* Phone portrait: prominent upper-left title and oversized lower-left signature. */
+@media (max-width:700px) and (orientation:portrait) {
+  .hero {align-items:flex-start;}
+  .hero .hero-copy {position:absolute;top:19%;left:0;width:100%;padding:0 6cqw;}
+  .hero-copy p {font-size:clamp(16px,4.3cqw,30px);}
+  .hero h1 {font-size:12.4cqw;line-height:1.12;}
+  .hero .signature {font-size:50cqw;top:auto;bottom:4%;left:5cqw;transform:none;}
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline.svg" alt="GitHub"></a><img src="img/chatgpticonline.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
