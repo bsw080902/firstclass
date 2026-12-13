@@ -238,6 +238,36 @@
 @media (max-width:700px) and (orientation:portrait) {
   .contact {min-height:72svh;}
 }
+
+/* Desktop viewport composition: 1920 x 1080 reference, full-bleed on larger displays. */
+@media (min-width:1025px), (min-width:701px) and (orientation:landscape){
+  main{max-width:none;width:100%;}
+  .hero{
+    --work-peek:clamp(72px,9.2vh,140px);
+    --work-peek:clamp(72px,9.2dvh,140px);
+    height:calc(100vh - var(--work-peek));
+    height:calc(100dvh - var(--work-peek));
+    min-height:0;
+  }
+  .hero-copy{top:16.2%;left:6.71875cqw;}
+  .hero-copy p{font-size:min(1.875cqw,3.6vh);font-size:min(1.875cqw,3.6dvh);}
+  .hero h1{font-size:min(7.8125cqw,14.6vh);font-size:min(7.8125cqw,14.6dvh);}
+  .hero .signature{font-size:min(36.4583cqw,68vh);font-size:min(36.4583cqw,68dvh);top:11.37%;left:23.0208cqw;}
+  .nav{top:5.7%;font-size:clamp(13px,1.0417cqw,24px);}
+  .work-header{
+    --work-peek:clamp(72px,9.2vh,140px);
+    --work-peek:clamp(72px,9.2dvh,140px);
+    padding-top:0;
+    height:max(18.2292cqw,calc(var(--work-peek) + 120px));
+  }
+  .work-header .work-cue{
+    top:0;height:var(--work-peek);justify-content:center;
+    font-size:clamp(14px,calc(1.5625cqw - 4px),30px);
+    gap:clamp(5px,.4cqw,10px);
+  }
+  .work-header .arrow{width:clamp(8px,.75cqw,16px);height:clamp(8px,.75cqw,16px);}
+  .work-header h2{top:max(7.9167cqw,calc(var(--work-peek) + 22px));}
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
