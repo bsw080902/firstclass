@@ -215,9 +215,7 @@
 .project-list .tools img,.project-list .tools a {flex-shrink:0;overflow:visible;}
 
 .contact .signature{width:max-content;overflow:visible;}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .contact .signature{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
-}
+
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -404,8 +402,5 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
  el.classList.add('waiting');
  const start=()=>{el.classList.remove('waiting');el.classList.add('writing');el.addEventListener('animationend',()=>el.classList.remove('writing'),{once:true});setTimeout(()=>el.classList.remove('writing'),3000);};
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{threshold:.2});observer.observe(section);}else start();
- const enabled=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
- section.addEventListener('pointermove',e=>{if(!enabled.matches||e.pointerType!=='mouse')return;const r=section.getBoundingClientRect();section.style.setProperty('--hero-parallax-x',(-Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1))*Math.min(6,r.width*.004))+'px');section.style.setProperty('--hero-parallax-y',(-Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1))*Math.min(4,r.height*.006))+'px');},{passive:true});
- section.addEventListener('pointerleave',()=>{section.style.setProperty('--hero-parallax-x','0px');section.style.setProperty('--hero-parallax-y','0px');});
 })();
 </script></body></html>
