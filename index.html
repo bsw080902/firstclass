@@ -337,7 +337,7 @@
    if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:destination,behavior:'instant'});}
    else{
      if(header._cancelScroll)header._cancelScroll();
-     const from=window.scrollY,distance=destination-from,duration=650;
+     const from=window.scrollY,distance=destination-from,duration=700;
      let frame=0,start=null;
      const cancel=()=>{cancelAnimationFrame(frame);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel);header._cancelScroll=null;};
      header._cancelScroll=cancel;
@@ -347,7 +347,9 @@
      const step=now=>{
        if(start===null)start=now;
        const p=Math.min(1,(now-start)/duration);
-       const eased=1-Math.pow(1-p,3);
+       // Quick acceleration over the first 8%, followed by a continuous soft deceleration.
+       const ramp=.08;
+       const eased=p<ramp ? p*p/ramp : 1-(1-p)*(1-p)/(1-ramp);
        window.scrollTo({top:from+distance*eased,behavior:'instant'});
        if(p<1)frame=requestAnimationFrame(step);else cancel();
      };
