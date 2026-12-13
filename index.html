@@ -437,7 +437,7 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
    frame=0;
    const r=bars.getBoundingClientRect(), vh=window.innerHeight;
    const visible=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
-   if(visible<Math.min(r.height*.95,vh*.85)||r.top>vh*.35)return;
+   if(visible<Math.min(r.height*.75,vh*.65)||r.top>vh*.6)return;
    window.removeEventListener('scroll',schedule);
    window.removeEventListener('resize',schedule);
    requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('progress-visible')));
