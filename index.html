@@ -60,7 +60,7 @@
 
 /* Pad the mask surface so italic glyph overhang is never clipped. */
 .hero .signature {width:max-content;overflow:visible;}
-.hero .signature .signature-ink {
+.signature .signature-ink {
   display:block;
   padding:.65em 1em;
   margin:-.65em -1em;
@@ -71,8 +71,8 @@
   to {-webkit-mask-position:0% 0;mask-position:0% 0;}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .hero .signature.waiting .signature-ink {visibility:hidden;}
-  .hero .signature.writing .signature-ink {
+  .signature.waiting .signature-ink {visibility:hidden;}
+  .signature.writing .signature-ink {
     -webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
     mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
     -webkit-mask-size:250% 100%;mask-size:250% 100%;
@@ -213,6 +213,11 @@
 /* Keep icon outlines within the image raster bounds without changing animation. */
 .project-list .tools {flex-shrink:0;overflow:visible;}
 .project-list .tools img,.project-list .tools a {flex-shrink:0;overflow:visible;}
+
+.contact .signature{width:max-content;overflow:visible;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .contact .signature{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate 420ms cubic-bezier(.2,.75,.25,1);}
+}
 </style></head><body><main>
 <header class="hero" aria-label="포트폴리오 표지"><nav class="nav" aria-label="페이지 메뉴"><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="hero-copy"><p>HI<br>I AM SEUNGWAN</p><h1>DESIGN<br>PORTFOLIO</h1></div></header>
 <section aria-labelledby="works-title"><div class="work-header"><a class="work-cue" href="#works-title">SELECT MY WORK<span class="arrow" aria-hidden="true"></span></a><h2 id="works-title">MY WORKS</h2></div><div class="project-list" id="projects"><article class="project project-pulmuone"><div class="project-title"><a class="project-name" href="shoppulmuone/index.html">SHOPPULMUONE</a><a class="tag original-link" href="https://shop.pulmuone.co.kr/" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/shoppulmuone" aria-label="shoppulmuone GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article><article class="project project-numate"><div class="project-title"><a class="project-name" href="numate/index.html">Numate</a><a class="tag original-link" href="https://itempage3.auction.co.kr/DetailView.aspx?itemno=B691251786" target="_blank" rel="noopener noreferrer">Original<img src="img/arrowright.svg" alt="" aria-hidden="true"></a></div><div class="tools" aria-label="사용 도구"><img src="img/figmaiconline-safe.svg" alt="Figma"><a href="https://github.com/bsw080902/firstclass/tree/main/numate" aria-label="numate GitHub 소스"><img src="img/githubiconline-safe.svg" alt="GitHub"></a><img src="img/chatgpticonline-safe.svg" alt="ChatGPT" title="ChatGPT"></div></article></div></section>
@@ -220,7 +225,7 @@
 <section class="profile-section skill-section"><h2 class="label">SKILL</h2><div class="skills"><article class="skill"><img src="img/figmaiconline.svg" alt=""><div><h3>Figma</h3><p>오토레이아웃 · 컴포넌트 · 프로토타입</p><div class="progress" aria-hidden="true"><span style="--level:80%"></span></div></div></article><article class="skill"><img src="img/vscodeiconline.svg" alt=""><div><h3>VS Code</h3><p>반응형 웹 · 인터렉션 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:57.14%"></span></div></div></article><article class="skill"><img src="img/githubiconline.svg" alt=""><div><h3>Github</h3><p>소스 코드 관리 및 웹사이트 배포</p><div class="progress" aria-hidden="true"><span style="--level:74.29%"></span></div></div></article><article class="skill"><img src="img/HTMLiconline.svg" alt=""><div><h3>HTML/CSS/Javascript</h3><p>코드 작성 · 수정 · 오류확인</p><div class="progress" aria-hidden="true"><span style="--level:65.71%"></span></div></div></article></div></section>
 <section class="profile-section certificate"><h2 class="label">CERTIFICATE</h2><p>정보기술자격 (ITQ)</p></section></div>
 <section class="ai-section"><h2>AI as a creative tool.</h2><div class="ai-list"><div class="ai-row"><h3>Research</h3><p>레퍼런스 탐색 및 분석</p></div><div class="ai-row"><h3>Planning</h3><p>카테고리 구조 개선 및 정보의 우선순위 정리</p></div><div class="ai-row"><h3>Design</h3><p>와이어프레임 및 레이아웃 시안 생성 · 수정</p></div><div class="ai-row"><h3>Copywriting</h3><p>후킹 문구, 제품 설명 및 CTA 문구 작성</p></div><div class="ai-row"><h3>Visual Assets</h3><p>이미지 생성, 배경 제거, 확장 및 가공</p></div><div class="ai-row"><h3>Development</h3><p>HTML/CSS 변환 및 코드 오류 개선</p></div></div></section>
-<footer class="contact" id="contact"><div class="signature" aria-hidden="true">SW</div><div class="contact-content"><h2 class="tag">CONTACT</h2><a class="contact-mail" href="mailto:bsw080902@gmail.com">bsw080902@gmail.com</a></div></footer>
+<footer class="contact" id="contact"><div class="signature" aria-hidden="true"><span class="signature-ink">SW</span></div><div class="contact-content"><h2 class="tag">CONTACT</h2><a class="contact-mail" href="mailto:bsw080902@gmail.com">bsw080902@gmail.com</a></div></footer>
 </main><script>
 (() => {
   const el=document.querySelector('.hero .signature');
@@ -390,5 +395,17 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
   mobile.addEventListener?.('change',resize);
   reduced.addEventListener?.('change',schedule);
   resize();
+})();
+</script><script>
+(()=>{
+ const section=document.querySelector('.contact');
+ const el=section?.querySelector('.signature');
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ el.classList.add('waiting');
+ const start=()=>{el.classList.remove('waiting');el.classList.add('writing');el.addEventListener('animationend',()=>el.classList.remove('writing'),{once:true});setTimeout(()=>el.classList.remove('writing'),3000);};
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{threshold:.2});observer.observe(section);}else start();
+ const enabled=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ section.addEventListener('pointermove',e=>{if(!enabled.matches||e.pointerType!=='mouse')return;const r=section.getBoundingClientRect();section.style.setProperty('--hero-parallax-x',(-Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1))*Math.min(6,r.width*.004))+'px');section.style.setProperty('--hero-parallax-y',(-Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1))*Math.min(4,r.height*.006))+'px');},{passive:true});
+ section.addEventListener('pointerleave',()=>{section.style.setProperty('--hero-parallax-x','0px');section.style.setProperty('--hero-parallax-y','0px');});
 })();
 </script></body></html>
