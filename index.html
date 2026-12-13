@@ -220,7 +220,7 @@
 /* Reveal skill progress bars from left to right when entering the viewport. */
 @media(prefers-reduced-motion:no-preference){
  .skill-section.progress-ready .progress span{transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.22,.61,.36,1);}
- .skill-section.progress-ready .skill.progress-visible .progress span{transform:scaleX(1);}
+ .skill-section.progress-ready.progress-visible .progress span{transform:scaleX(1);}
 }
 
 /* Enlarge foreground contact typography on mobile only; leave the SW signature untouched. */
@@ -428,17 +428,23 @@ document.querySelectorAll('.project-list .project').forEach(row=>{
 </script><script>
 (()=>{
  const section=document.querySelector('.skill-section');
- if(!section||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const items=section.querySelectorAll('.skill');
- if(!items.length)return;
+ if(!section||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const bars=section.querySelector('.skills');
+ if(!bars)return;
  section.classList.add('progress-ready');
- const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-     if(!entry.isIntersecting||entry.intersectionRatio<.95)continue;
-     observer.unobserve(entry.target);
-     requestAnimationFrame(()=>requestAnimationFrame(()=>entry.target.classList.add('progress-visible')));
-   }
- },{threshold:.95,rootMargin:'0px 0px -12% 0px'});
- items.forEach(item=>observer.observe(item));
+ let frame=0;
+ const check=()=>{
+   frame=0;
+   const r=bars.getBoundingClientRect(), vh=window.innerHeight;
+   const visible=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   if(visible<Math.min(r.height*.95,vh*.85)||r.top>vh*.35)return;
+   window.removeEventListener('scroll',schedule);
+   window.removeEventListener('resize',schedule);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('progress-visible')));
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(check);};
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ schedule();
 })();
 </script></body></html>
