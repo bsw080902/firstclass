@@ -337,7 +337,7 @@
    if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:destination,behavior:'instant'});}
    else{
      if(header._cancelScroll)header._cancelScroll();
-     const from=window.scrollY,distance=destination-from,duration=950;
+     const from=window.scrollY,distance=destination-from,duration=650;
      let frame=0,start=null;
      const cancel=()=>{cancelAnimationFrame(frame);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel);header._cancelScroll=null;};
      header._cancelScroll=cancel;
