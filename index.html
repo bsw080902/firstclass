@@ -347,7 +347,7 @@
      const step=now=>{
        if(start===null)start=now;
        const p=Math.min(1,(now-start)/duration);
-       const eased=p*p*p*(p*(p*6-15)+10);
+       const eased=1-Math.pow(1-p,3);
        window.scrollTo({top:from+distance*eased,behavior:'instant'});
        if(p<1)frame=requestAnimationFrame(step);else cancel();
      };
