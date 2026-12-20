@@ -2885,7 +2885,7 @@ a.text-cta:is(.recommend-more,.best-more,.new-more,.benefits-more,.brand-more):i
 
 /* Mobile footer navigation: two centered rows of three links. */
 @media(max-width:767px){
- .site-footer .footer-nav-inner{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:center;min-height:0;padding:14px 8px;gap:10px 0}
- .site-footer .footer-nav-inner a{white-space:nowrap;text-align:center;font-size:clamp(10px,3vw,13px);padding:0 clamp(4px,1.5vw,10px)}
+ .site-footer .footer-nav-inner{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:center;min-height:0;padding:16px 10px;gap:14px 0}
+ .site-footer .footer-nav-inner a{white-space:nowrap;text-align:center;font-size:clamp(10px,3vw,13px);padding:0 clamp(9px,3vw,18px)}
  .site-footer .footer-nav-inner a:nth-child(3n){border-right:0}
 }
